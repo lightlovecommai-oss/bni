@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打造會收單的演講稿跟簡報｜騰飛成長學院專屬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@700&display=swap">
+<style>
+@font-face{font-family:'ChenYuluoyan';src:url('fonts/ChenYuluoyan.ttf');font-weight:400;font-display:swap}
+:root{
+  --page:#E6DACF; --shell:#EFE6DE; --soft:#F7F1EC; --in:#ffffff;
+  --ink:#4A1B0C; --sub:#6E4A3C; --line:#E6DAD1;
+  --act:#C6603A; --act-s:#AF5433; --gold:#E8C89A;
+  --shadow:0 2px 10px rgba(74,27,12,.06);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{background:var(--page); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:17px; font-weight:400; line-height:2.0; -webkit-font-smoothing:antialiased}
+main{max-width:700px; margin:0 auto; background:var(--shell); padding-bottom:60px}
+.wrap{padding:0 24px}
+.i{font-family:"Inter","Noto Sans TC",sans-serif; font-weight:700;
+   font-variant-numeric:tabular-nums}
+strong{font-weight:700; color:var(--act-s)}
+
+/* 字級只有四級＋一個 hero */
+.t-label{font-size:13px; line-height:1.75}
+.t-sub{font-size:15px; line-height:2.05}
+h2{font-size:22px; font-weight:700; line-height:1.5}
+h3{font-size:17px; font-weight:700; line-height:1.7}
+
+/* ── hero：深色漸層 ── */
+header{background:linear-gradient(160deg,#4A1B0C,#6B3018); color:var(--soft);
+  padding:52px 24px 42px; text-align:center}
+header .kicker{font-size:13px; font-weight:700; letter-spacing:4px; color:var(--gold);
+  margin-bottom:16px}
+header h1{font-size:28px; font-weight:700; line-height:1.55; margin-bottom:16px}
+header h1 em{font-style:normal; color:var(--gold)}
+header .sub{font-size:15px; line-height:2.05; color:#F0DFD4; margin-bottom:24px}
+header .sub b{color:#fff; font-weight:700}
+.facts{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.facts>span{background:rgba(247,241,236,.13); border:1px solid rgba(232,200,154,.45);
+  color:#F2E4D8; font-size:13px; font-weight:700; padding:6px 15px; border-radius:999px}
+
+/* ── 段落條：整頁分幾塊、你在第幾塊 ── */
+.segbar{position:sticky; top:0; z-index:9; background:var(--shell);
+  border-bottom:1px solid var(--line); padding:11px 24px;
+  display:flex; align-items:center; gap:8px; overflow-x:auto;
+  -ms-overflow-style:none; scrollbar-width:none}
+.segbar::-webkit-scrollbar{display:none}
+.segbar .mark{flex:none; display:flex; align-items:center; margin-right:3px}
+.segbar a{flex:none; text-decoration:none; white-space:nowrap;
+  font-size:13px; font-weight:700; letter-spacing:1px; padding:5px 14px;
+  border-radius:999px; color:#c9b7a3; transition:background .2s, color .2s}
+.segbar a.on{background:var(--act-s); color:var(--soft)}
+
+section{padding:42px 0 0}
+.kick{display:flex; align-items:center; gap:9px; font-size:13px; margin-bottom:6px}
+.kick .n{font-family:"Inter",sans-serif; font-weight:700; color:var(--sub); letter-spacing:1px}
+.kick .lb{font-weight:700; color:var(--act-s); letter-spacing:1px}
+.note{font-size:15px; color:var(--sub); margin-top:14px}
+
+/* ── 卡：白底＋柔和陰影 ── */
+.cards{margin-top:20px; display:grid; gap:12px}
+.card{background:var(--in); border-radius:18px; padding:22px 22px; box-shadow:var(--shadow)}
+.card .k{display:flex; align-items:center; gap:8px;
+  font-size:13px; font-weight:700; letter-spacing:1px; color:var(--act-s)}
+.card h3{margin-top:8px}
+.card p{margin-top:10px; font-size:15px; color:var(--sub); line-height:2.05}
+
+/* ── punch：深色一句獨佔 ── */
+.punch{margin-top:20px; background:#4A1B0C; color:var(--soft); border-radius:18px;
+  padding:26px 24px; text-align:center; font-size:17px; font-weight:700; line-height:1.85}
+.punch em{font-style:normal; color:var(--gold)}
+
+/* ── 圖 ── */
+.figcard{margin-top:20px; background:var(--in); border-radius:18px;
+  padding:22px 18px 14px; box-shadow:var(--shadow)}
+
+/* ── 見證 ── */
+.quote{margin-top:20px; background:#CDEBDF; border-radius:18px; padding:22px}
+.quote p{font-size:15px; line-height:2.05; color:#23493A}
+.quote .who{display:block; margin-top:12px; font-size:13px; font-weight:700; color:#1E5C43}
+
+/* ── 帶走 ── */
+.gifts{margin-top:20px; display:grid; gap:12px}
+.gift{background:var(--in); border-radius:18px; padding:20px 22px; box-shadow:var(--shadow);
+  display:flex; gap:14px; align-items:flex-start}
+.gift .n{flex:none; width:30px; height:30px; border-radius:9px; background:#F3D9CD;
+  color:#7A3419; font-family:"Inter",sans-serif; font-weight:700; font-size:13px;
+  display:flex; align-items:center; justify-content:center; margin-top:4px}
+.gift p{margin-top:4px; font-size:15px; color:var(--sub); line-height:2.0}
+
+/* ── 規格表 ── */
+.spec{margin-top:20px; background:var(--in); border-radius:18px; overflow:hidden;
+  box-shadow:var(--shadow)}
+.spec .row{display:flex; gap:14px; padding:15px 22px; border-bottom:1px solid var(--line)}
+.spec .row:last-child{border-bottom:0}
+.spec .k{flex:none; width:68px; font-size:13px; font-weight:700; color:var(--sub);
+  letter-spacing:1px; padding-top:3px}
+.spec .v{font-size:15px; font-weight:700; line-height:1.9}
+.spec .v small{display:block; font-size:13px; font-weight:400; color:var(--sub);
+  margin-top:2px; line-height:1.85}
+.spec .price{font-size:22px; color:var(--act-s)}
+.spec .was{font-size:13px; font-weight:400; color:var(--sub)}
+
+/* ── turn：淡底一段話（抄 .turn） ── */
+.turn{margin-top:20px; background:#F3D9CD; border-radius:18px; padding:22px}
+.turn p{font-size:15px; line-height:2.05}
+.turn p+p{margin-top:12px}
+
+/* ── day 卡＋時間軸（抄 .day／.stops，圓點換成斜切片） ── */
+.day{margin-top:20px; background:var(--in); border-radius:18px;
+  padding:24px 22px 20px; box-shadow:var(--shadow)}
+.day .when{display:inline-block; font-size:13px; font-weight:700; letter-spacing:1px;
+  background:#F3D9CD; color:#7A3419; padding:4px 13px; border-radius:999px}
+.day h3{margin-top:10px}
+.day .aim{margin-top:4px; font-size:15px; color:var(--sub); line-height:2.0}
+.stops{position:relative; margin-top:18px; padding-left:26px}
+.stops::before{content:""; position:absolute; left:5px; top:10px; bottom:12px;
+  width:2px; background:var(--line)}
+.st{position:relative; padding-bottom:16px}
+.st:last-child{padding-bottom:0}
+.st::before{content:""; position:absolute; left:-26px; top:8px; width:12px; height:14px;
+  border-radius:3px; background:var(--act);
+  transform:skewX(-12deg); box-shadow:0 0 0 3px var(--in)}
+.st.ma::before{background:#C6603A} .st.mt::before{background:#2F7F5E}
+.st.mp::before{background:#6E8CA8} .st.mi::before{background:#C99A4E}
+.st b{display:block; font-size:15px; font-weight:700; line-height:1.8}
+.st p{margin-top:2px; font-size:13px; color:var(--sub); line-height:1.95}
+
+/* ── 兩欄適合／不適合（抄 .fit） ── */
+.fit{margin-top:20px; display:grid; gap:12px}
+.fit>div{border-radius:18px; padding:20px 22px}
+.fit .yes{background:#CDEBDF}
+.fit .no{background:#DDE6EE}
+.fit b{display:block; font-size:15px; font-weight:700; margin-bottom:8px}
+.fit .yes b{color:#1E5C43} .fit .no b{color:#3E5570}
+.fit ul{margin:0; padding:0; list-style:none}
+.fit li{position:relative; padding-left:19px; font-size:15px; line-height:1.95; color:var(--sub)}
+/* 條目符號用斜切片，不用圓點——圓已經指定給「人」 */
+.fit li::before{content:""; position:absolute; left:0; top:12px; width:8px; height:10px;
+  border-radius:2px; transform:skewX(-12deg)}
+.fit .yes li::before{background:#1E5C43}
+.fit .no li::before{background:#3E5570}
+
+/* ── 三步（抄 .steps 的 counter） ── */
+.steps{counter-reset:s; margin-top:20px; display:grid; gap:12px}
+.step{background:var(--in); border-radius:18px; padding:20px 22px; box-shadow:var(--shadow)}
+.step::before{counter-increment:s; content:"STEP " counter(s);
+  font-family:"Inter",sans-serif; font-size:13px; font-weight:700; letter-spacing:2px;
+  color:var(--act-s)}
+.step b{display:block; font-size:17px; font-weight:700; margin:4px 0 6px; line-height:1.7}
+.step p{font-size:15px; color:var(--sub); line-height:2.0}
+
+/* ── 收尾 ── */
+.final{margin:40px 24px 0; background:linear-gradient(160deg,#4A1B0C,#6B3018);
+  color:var(--soft); border-radius:20px; padding:36px 26px; text-align:center}
+.final p{font-size:17px; font-weight:700; line-height:1.85}
+.final em{font-style:normal; color:var(--gold)}
+.final .t-sub{margin-top:16px; color:#D8C3B5; font-weight:400}
+footer{text-align:center; padding:30px 24px 0}
+.sign{font-family:'ChenYuluoyan',"Noto Sans TC",sans-serif; font-size:28px;
+  font-weight:400; letter-spacing:0; color:var(--ink); line-height:1.5}
+footer .t-label{color:var(--sub)}
+.rule4{margin-top:26px}
+
+@media(max-width:560px){
+  .wrap{padding:0 18px} header{padding:40px 18px 34px}
+  .segbar{padding:10px 18px} .final{margin:34px 18px 0; padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">騰飛成長學院專屬</div>
+  <h1>打造<em>會收單</em>的<br>演講稿跟簡報</h1>
+  <p class="sub">
+    很多老師的專業都很厲害，也都有各自的特長——那一手是別人學不走的。<br>
+    可惜常常只差最後一步：<b>把自己的亮點講出來</b>。
+  </p>
+  <div class="facts">
+    <span><span class="i">60</span> 分鐘分享會</span>
+    <span>一位講師 <span class="i">2–3</span> 小時</span>
+    <span>演講稿＋簡報架構</span>
+  </div>
+</header>
+
+<nav class="segbar" aria-label="這一頁分六塊">
+  <span class="mark"><svg width="34" height="24" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#4A1B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"/><path d="M48 -10 L48 10 Q48 22 36 22"/><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"/><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"/></g><circle cx="-21" cy="0" r="4.5" fill="#C6603A"/><circle cx="-7" cy="0" r="4.5" fill="#2F7F5E"/><circle cx="7" cy="0" r="4.5" fill="#6E8CA8"/><circle cx="21" cy="0" r="4.5" fill="#C99A4E"/></svg></span>
+  <a href="#s1" class="on">調哪兩樣</a>
+  <a href="#s2">排成什麼樣</a>
+  <a href="#s3">別人的結果</a>
+  <a href="#s4">你拿到什麼</a>
+  <a href="#s5">適合誰</a>
+  <a href="#s6">怎麼開始</a>
+</nav>
+
+<div class="wrap">
+
+<section id="s1">
+  <div class="kick"><span class="n">01</span><span class="lb">調哪兩樣</span></div>
+  <h2>我只調兩樣東西</h2>
+  <p class="note">
+    一場 <span class="i">60</span> 分鐘的分享會，講完要收到單。
+    我只做兩件事，而且兩件都只對著那一場打。
+  </p>
+  <div class="cards">
+    <div class="card">
+      <span class="k"><svg viewBox="0 0 20 26" width="13" height="17" aria-hidden="true"><g transform="translate(0,13.0) skewX(-12) translate(0,-13.0)"><rect x="5" y="3" width="11" height="20" rx="3" fill="#C6603A"/></g></svg>第一件</span>
+      <h3>你的演講稿，重排成會收單的順序</h3>
+      <p>
+        不是改錯字，也不是潤稿。<strong>內容還是你的，換的是出場順序</strong>——
+        什麼時候讓他痛、什麼時候講你自己、什麼時候給方法、什麼時候開口收。
+        講完有沒有人舉手，差別多半在這個順序上。
+      </p>
+    </div>
+    <div class="card">
+      <span class="k"><svg viewBox="0 0 20 26" width="13" height="17" aria-hidden="true"><g transform="translate(0,13.0) skewX(-12) translate(0,-13.0)"><rect x="5" y="3" width="11" height="20" rx="3" fill="#6E8CA8"/></g></svg>第二件</span>
+      <h3>你的簡報，每一頁對準稿的哪一拍</h3>
+      <p>
+        調的是<strong>佈局跟架構，不是美編</strong>。
+        一頁只放一個重點；哪幾頁一句話獨佔、哪幾頁放結構圖、
+        哪幾頁該讓它空著讓人看著你——每一頁都知道自己為什麼在那裡。
+      </p>
+    </div>
+  </div>
+  <div class="turn">
+    <p>不是給你一套背起來照念的稿——那種東西一講出口，台下聽得出來。</p>
+    <p>也不是只跟你講道理。<strong>我們會動到你現在那一份上的每一段</strong>：
+       哪一段往前搬、哪一段先不要講、哪一頁該空著。</p>
+    <p>差別從來不在你詞用得好不好，在<strong>講的順序對不對</strong>。</p>
+  </div>
+  <div class="punch">
+    所以 <span class="i">60</span> 分鐘講完，台下說「你講得真好」，然後就散了。<br>
+    差的不是你的專業，是那一步——<em>而那一步，就是成交率的差別。</em>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="kick"><span class="n">02</span><span class="lb">排成什麼樣</span></div>
+  <h2>一份稿，照 <span class="i">ATPI</span> 走四段</h2>
+  <p class="note">
+    這四段就是那 <span class="i">60</span> 分鐘的骨架。我跟你一起，一段一段把你現有的內容
+    放回該放的位置——<strong>前一段沒做到，後一段就接不住</strong>。
+  </p>
+  <div class="figcard"><svg viewBox="0 0 640 226" width="100%" role="img" aria-label="A 吸引、T 信任、P 專業、I 推進，四段遞進"><line x1="34" y1="170" x2="606" y2="170" stroke="#E6DAD1" stroke-width="2"/><g transform="translate(0,113.0) skewX(-12) translate(0,-113.0)"><rect x="74" y="128" width="92" height="42" rx="9" fill="#C6603A"/><rect x="206" y="98" width="92" height="72" rx="9" fill="#2F7F5E"/><rect x="338" y="68" width="92" height="102" rx="9" fill="#6E8CA8"/><rect x="470" y="52" width="92" height="118" rx="9" fill="#C99A4E"/></g><text x="107.88" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#AF5433"><tspan font-family="Inter, sans-serif">A</tspan><tspan dx="5">吸引</tspan></text><text x="107.88" y="217" text-anchor="middle" font-size="13" fill="#6E4A3C">願意聽</text><text x="239.88" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#2D7B5B"><tspan font-family="Inter, sans-serif">T</tspan><tspan dx="5">信任</tspan></text><text x="239.88" y="217" text-anchor="middle" font-size="13" fill="#6E4A3C">覺得可信</text><text x="371.88" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#54718D"><tspan font-family="Inter, sans-serif">P</tspan><tspan dx="5">專業</tspan></text><text x="371.88" y="217" text-anchor="middle" font-size="13" fill="#6E4A3C">認出卡點</text><text x="503.88" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#8E682B"><tspan font-family="Inter, sans-serif">I</tspan><tspan dx="5">推進</tspan></text><text x="503.88" y="217" text-anchor="middle" font-size="13" fill="#6E4A3C">有人舉手</text></svg></div>
+  <div class="day">
+    <span class="when"><span class="i">60</span> 分鐘・四段</span>
+    <h3>每一段要讓台下發生什麼</h3>
+    <p class="aim">我們一段一段對：你現有的內容，哪一塊該放進哪一段。</p>
+    <div class="stops">
+      <div class="st ma"><b>A 吸引・讓他願意繼續聽下去</b>
+        <p>開場不是自我介紹。這一段只有一個任務：讓他決定不滑手機。</p></div>
+      <div class="st mt"><b>T 信任・讓他覺得這個人可以信</b>
+        <p>你的故事放這裡，不是放開場。講早了是炫耀，講對位置才是憑據。</p></div>
+      <div class="st mp"><b>P 專業・讓他認出自己卡在哪</b>
+        <p>給方法之前，先讓他看見自己的問題。多數人這段講得最滿，卻講在最前面。</p></div>
+      <div class="st mi"><b>I 推進・讓台下有人舉手</b>
+        <p>收的是什麼、第一步怎麼踏，要寫進稿裡。這段沒寫，前面三段都白做。</p></div>
+    </div>
+  </div>
+  <p class="note">
+    多數人卡在最後那一段：<strong>收的是什麼、第一步怎麼踏，沒有寫進稿裡</strong>。
+    簡報照同一條線走——哪一頁出現在哪一段，是跟著稿定的，不是另外排的。
+  </p>
+</section>
+
+<section id="s3">
+  <div class="kick"><span class="n">03</span><span class="lb">別人的結果</span></div>
+  <h2>同一批聽眾，換個順序就換一個結果</h2>
+  <div class="quote">
+    <p>
+      把舊講稿整份重修之後，第一場轉換率至少 <span class="i">15%</span>、
+      第二場 <span class="i">20%</span>、最後一場將近 <span class="i">40%</span>。
+      <span class="who">林雅雯・七色嵐 <span class="i">7flow</span> 創辦人</span>
+    </p>
+  </div>
+  <p class="note">同一個人、同一套內容，改的只有講的順序。</p>
+</section>
+
+<section id="s4">
+  <div class="kick"><span class="n">04</span><span class="lb">你拿到什麼</span></div>
+  <h2>你會帶走兩件</h2>
+  <div class="gifts">
+    <div class="gift"><div class="n i">1</div><div>
+      <h3>一版調好的演講稿</h3>
+      <p>調完就能照著上台的那一版。</p></div></div>
+    <div class="gift"><div class="n i">2</div><div>
+      <h3>一副重排過佈局的簡報架構</h3>
+      <p>每一頁放什麼、對到稿的哪一段。</p></div></div>
+  </div>
+  <div class="spec">
+    <div class="row"><div class="k">時間</div><div class="v">一位講師 <span class="i">2–3</span> 小時
+      <small>兩件一起做完，不拆開。</small></div></div>
+    <div class="row"><div class="k">交付</div><div class="v">演講稿＋簡報架構
+      <small>調的是順序與佈局，不含簡報美編。</small></div></div>
+    <div class="row"><div class="k">費用</div><div class="v">
+      <span class="price i">3,600</span>　<span class="was">／一位講師・騰飛成長學院專屬</span>
+      <small>這個服務我平常收 <span class="i">8,800</span>。</small></div></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="kick"><span class="n">05</span><span class="lb">適合誰</span></div>
+  <h2>這件事適合誰做</h2>
+  <div class="fit">
+    <div class="yes">
+      <b>這個服務是為你開的</b>
+      <ul>
+        <li>已經在講 <span class="i">60</span> 分鐘的分享會，但講完就散了</li>
+        <li>內容有料，就是不知道該先講哪一段</li>
+        <li>簡報做得很滿，每一頁都想講</li>
+        <li>想自己改得動，不是每一場都要找人代筆</li>
+      </ul>
+    </div>
+    <div class="no">
+      <b>這個服務不處理</b>
+      <ul>
+        <li>從零幫你寫一份稿——我調的是你已經有的那一份</li>
+        <li>簡報的配色、字型、動畫這類美編</li>
+        <li>幫你招生、下廣告、找聽眾</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="kick"><span class="n">06</span><span class="lb">怎麼開始</span></div>
+  <h2>第一步</h2>
+  <div class="steps">
+    <div class="step">
+      <b>把你現在的那一份給我看一次</b>
+      <p>講稿或簡報都可以，有上台的錄影更好。我先看過，才知道要動哪裡。</p>
+    </div>
+    <div class="step">
+      <b>約一次，<span class="i">2–3</span> 小時走完兩件事</b>
+      <p>演講稿重排順序、簡報對準稿的每一拍。當場做完，不是回去等交件。</p>
+    </div>
+    <div class="step">
+      <b>拿著調好的版本上台講一場</b>
+      <p>然後自己判斷這件事值不值得做第二次。</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="final">
+  <p>專業是你的。<br><em>差的只是讓人聽見它的那個順序。</em></p>
+</div>
+
+<footer>
+  <div class="sign">平凡人光頭</div>
+  <div class="t-label">騰飛成長學院專屬方案</div>
+  <div class="rule4"><svg viewBox="0 0 400 4" width="100%" height="4" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="4" fill="#C6603A"/><rect x="100" y="0" width="100" height="4" fill="#2F7F5E"/><rect x="200" y="0" width="100" height="4" fill="#6E8CA8"/><rect x="300" y="0" width="100" height="4" fill="#C99A4E"/></svg></div>
+</footer>
+
+</main>
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.segbar a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function paint(){
+    var mark = window.innerHeight * 0.3, cur = 0;
+    secs.forEach(function(x,i){
+      if(x && x.getBoundingClientRect().top <= mark) cur = i;
+    });
+    if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach(function(a,j){ a.classList.toggle('on', cur===j); });
+  }
+  var tick = false;
+  addEventListener('scroll', function(){
+    if(tick) return; tick = true;
+    requestAnimationFrame(function(){ paint(); tick = false; });
+  }, {passive:true});
+  addEventListener('resize', paint); paint();
+})();
+</script>
+</body>
+</html>
