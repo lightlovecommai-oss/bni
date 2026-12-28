@@ -81,6 +81,20 @@ section{padding:42px 0 0}
 .figcard{margin-top:20px; background:var(--in); border-radius:18px;
   padding:22px 18px 14px; box-shadow:var(--shadow)}
 
+/* ── 見證人像：與引言並排。窄直幅，不佔整頁寬 ── */
+.quote.hasimg{display:flex; gap:18px; align-items:flex-start}
+.quote .por{flex:none; width:148px; aspect-ratio:3/4; border-radius:14px;
+  overflow:hidden; line-height:0}
+.quote .por img{display:block; width:100%; height:100%; object-fit:cover;
+  object-position:50% 38%}
+.quote .say{flex:1 1 auto; min-width:0}
+.quote .said{margin-top:14px; padding-top:13px; border-top:1px solid rgba(30,92,67,.18);
+  font-size:13px; line-height:1.95; color:#2F6B52}
+@media(max-width:480px){
+  .quote.hasimg{gap:14px}
+  .quote .por{width:104px}
+}
+
 /* ── 見證 ── */
 .quote{margin-top:20px; background:#CDEBDF; border-radius:18px; padding:22px}
 .quote p{font-size:15px; line-height:2.05; color:#23493A}
@@ -275,14 +289,17 @@ footer .t-label{color:var(--sub)}
 <section id="s3">
   <div class="kick"><span class="n">03</span><span class="lb">別人的結果</span></div>
   <h2>同一批聽眾，換個順序就換一個結果</h2>
-  <div class="quote">
-    <p>
-      把舊講稿整份重修之後，第一場轉換率至少 <span class="i">15%</span>、
-      第二場 <span class="i">20%</span>、最後一場將近 <span class="i">40%</span>。
-      <span class="who">林雅雯・七色嵐 <span class="i">7flow</span> 創辦人</span>
-    </p>
+  <div class="quote hasimg">
+    <div class="por"><img src="img/yawen.jpg" alt="林雅雯" loading="lazy"></div>
+    <div class="say">
+      <p>
+        把舊講稿整份重修之後，第一場轉換率至少 <span class="i">15%</span>、
+        第二場 <span class="i">20%</span>、最後一場將近 <span class="i">40%</span>。
+        <span class="who">林雅雯・七色嵐 <span class="i">7flow</span> 創辦人</span>
+      </p>
+      <p class="said">同一個人、同一套內容，改的只有講的順序。</p>
+    </div>
   </div>
-  <p class="note">同一個人、同一套內容，改的只有講的順序。</p>
 </section>
 
 <section id="s4">
