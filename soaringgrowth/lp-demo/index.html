@@ -165,6 +165,30 @@ footer s{text-decoration:none; font-size:9px; letter-spacing:.14em; display:bloc
   margin-top:2px; color:#8fb0e4; font-weight:700}
 footer p{margin-top:12px; line-height:1.95}
 
+/* ── 方案與價格 ── */
+.plan{margin-top:20px; display:grid; grid-template-columns:1fr 300px; gap:16px;
+  align-items:start}
+@media(max-width:760px){ .plan{grid-template-columns:1fr} }
+.lessons{background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px 18px}
+.ls{display:flex; gap:12px; padding:11px 0; border-bottom:1px dashed #e2e8f0; font-size:15px}
+.ls:last-child{border-bottom:0}
+.ls > b{flex:none; width:30px; height:30px; border-radius:8px; background:#003d90;
+  color:#fff; display:grid; place-items:center; font-size:12px; font-weight:700}
+.ls i{display:block; font-style:normal; font-size:12px; color:#475569; font-weight:700}
+.price{background:#fff; border:2px solid #f97415; border-radius:16px; padding:20px 18px;
+  box-shadow:0 6px 22px rgba(249,116,21,.16)}
+.pline{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.pline .was{font-size:13px; color:#475569; text-decoration:line-through}
+.pline .now{font-size:26px; font-weight:900; color:#f97415; line-height:1.3}
+.inc{list-style:none; margin:14px 0 0; padding:0}
+.inc li{position:relative; padding-left:22px; font-size:14px; line-height:1.95}
+.inc li::before{content:"✓"; position:absolute; left:0; color:#f97415; font-weight:700}
+.price .btn{display:block; text-align:center; margin-top:16px; width:100%}
+.trust{margin-top:11px; font-size:12px; color:#475569; text-align:center; line-height:1.8}
+.soft{margin-top:16px; font-size:14px; color:#475569}
+.soft a{color:#003d90; font-weight:700}
+.buy{background:#f97415}
+
 /* ── 範本標示條：正式上線刪掉這段 CSS 跟 body 裡的 .demobar ── */
 .demobar{background:#1e293b; color:#cbd5e1; font-size:12px; line-height:1.8;
   padding:9px 0}
@@ -213,15 +237,15 @@ footer p{margin-top:12px; line-height:1.95}
     <a href="#who">講師</a>
     <a href="#faq">常見<span class="nb">問題</span></a>
   </nav>
-  <a class="btn sm" href="#join">免費<span class="nb">報名</span> →</a>
+  <a class="btn sm" href="#join">立即<span class="nb">報名</span> →</a>
 </div></div>
 
 <!-- ═══ 2 社會證明條 ═══ -->
-<div class="proof">這場已有 <b class="i">18</b> 人<span class="nb">報名</span>・共 <b class="i">100</b> 席</div>
+<div class="proof">已有 <b class="i">18</b> 人<span class="nb">報名</span>・共 <b class="i">100</b> 席</div>
 
 <!-- ═══ 3 HERO：痛點問句當 H1，不是課名當 H1 ═══ -->
 <header class="hero" id="top"><div class="wrap">
-  <span class="badge">免費・ZOOM 線上<span class="nb">講座</span></span>
+  <span class="badge">ZOOM 線上課・<span class="i">5</span> 堂</span>
   <h1><span class="nb">為什麼</span>跟某些人共事，特別累？</h1>
   <p class="lead"><span class="nb">不是</span>你不夠努力，也<span class="nb">不是</span>他故意刁難。<br>
     是你們要的<span class="nb">東西</span>不<span class="nb">一樣</span>，而<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
@@ -233,16 +257,16 @@ footer p{margin-top:12px; line-height:1.95}
   </div>
 
   <div class="facts">
-    <span><span class="i">2027</span> 年 <span class="i">1</span> 月 <span class="i">10</span> 日（日）</span><span>台灣時間 <span class="i">11:00</span></span>
-    <span>美西 <span class="i">1</span> 月 <span class="i">9</span> 日（六）晚上 <span class="i">7:00</span></span>
-    <span>ZOOM 線上<span class="nb">講座</span></span><span>免費參加</span>
+    <span><span class="i">5</span> 堂 × <span class="i">90</span> 分鐘</span>
+    <span><span class="i">2027</span> 年 <span class="i">2</span> 月開課</span>
+    <span>ZOOM 線上直播</span><span>台灣／美西時間都有場次</span>
   </div>
 
   <div class="four-pt">
     <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任開關</span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
   </div>
 
-  <div class="cta-row"><a class="btn lg" href="#join">立即免費<span class="nb">報名</span></a></div>
+  <div class="cta-row"><a class="btn lg" href="#join">看方案與<span class="nb">報名</span></a></div>
 </div></header>
 
 <div class="wrap">
@@ -360,6 +384,39 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>的<span class="nb">三個</span>數字成果</p><p class="tip">例如授課 OO 場／<span class="nb">企業</span>內訓 OO 家／累計<span class="nb">學員</span> OO 人——數字比形容詞有用，<span class="nb">這一塊</span>在回答「憑<span class="nb">什麼</span>聽他的」。</p></div>
 </section>
 
+<!-- ═══ 13.5 方案與價格：看完就能下單，不用再跑一輪 ═══ -->
+<section id="join">
+  <div class="kick">方案</div>
+  <h2>你會拿到<span class="nb">什麼</span></h2>
+
+  <div class="plan">
+    <div class="lessons">
+      <div class="ls"><b><span class="i">01</span></b><span><i><span class="i">2</span>/<span class="i">14</span>（日）</i><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難</span></div>
+      <div class="ls"><b><span class="i">02</span></b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i>你到底是哪種人</span></div>
+      <div class="ls"><b><span class="i">03</span></b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><span class="nb">不是</span>難相處，只是不<span class="nb">一樣</span></span></div>
+      <div class="ls"><b><span class="i">04</span></b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><span class="nb">為什麼</span>這句話他聽不進去</span></div>
+      <div class="ls"><b><span class="i">05</span></b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i>他真正想要的到底是<span class="nb">什麼</span></span></div>
+    </div>
+
+    <div class="price">
+      <div class="pline"><span class="was">原價 NT$ <b class="i">—,—</b></span>
+        <span class="now">NT$ <b class="i">—,—</b></span></div>
+      <ul class="inc">
+        <li><span class="i">5</span> 堂 × <span class="i">90</span> 分鐘線上直播</li>
+        <li>ZOOM 上課，手機電腦都<span class="nb">可以</span></li>
+        <li>課後可回看（待確認）</li>
+      </ul>
+      <a class="btn lg buy" href="#">立即<span class="nb">報名</span>・線上付款</a>
+      <div class="trust">信用卡 ・ 轉帳 ・ 超商<br><span class="nb">名額</span> <span class="i">100</span> 人，額滿為止</div>
+    </div>
+  </div>
+
+  <div class="todo"><span class="tag">素材待補</span><p class="what">價格、結帳連結、付款<span class="nb">方式</span>、退費條件</p><p class="tip"><span class="nb">這一塊</span>是整頁唯一收錢的<span class="nb">地方</span>，<span class="nb">四樣</span>缺一不可：①原價與現價 ②「立即<span class="nb">報名</span>・線上付款」按鈕要接到哪個結帳頁 ③實際收<span class="nb">哪幾種</span>付款 ④不滿意<span class="nb">怎麼</span>辦——<span class="nb">沒有</span>退費說明，按鈕按下去的人會少很多。</p></div>
+
+  <p class="soft">還不確定適不適合你？
+    <a href="#">先來聽 <span class="i">1</span>/<span class="i">10</span>（日）那場免費<span class="nb">講座</span></a>，聽完再決定。</p>
+</section>
+
 <!-- ═══ 14 FAQ：拆掉最後的疑慮 ═══ -->
 <section id="faq">
   <div class="kick"><span class="nb">報名</span>前，你<span class="nb">可能</span>想<span class="nb">知道</span></div>
@@ -372,24 +429,24 @@ footer p{margin-top:12px; line-height:1.95}
     <p>剛好相反。貼<span class="nb">標籤</span>是「他<span class="nb">就是</span>那種人」，這堂課在做<span class="nb">的是</span>「他<span class="nb">現在</span><span class="nb">這樣</span>，是<span class="nb">因為</span>他要的<span class="nb">東西</span>跟你不<span class="nb">一樣</span>」。</p></details>
   <details><summary>我不<span class="nb">知道</span><span class="nb">自己</span>的上升<span class="nb">星座</span><span class="nb">怎麼</span>辦？</summary>
     <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：需不需要事先查、<span class="nb">怎麼</span>查</p><p class="tip">朱易明<span class="nb">老師</span>或騰飛補<span class="nb">一句</span><span class="nb">就好</span>。</p></div></p></details>
-  <details><summary><span class="nb">講座</span>要收費嗎？</summary>
-    <p>這場免費，線上直播，<span class="nb">名額</span> <span class="i">100</span> 席。</p></details>
-  <details><summary>聽完有後續<span class="nb">課程</span>嗎？</summary>
-    <p>有。<span class="nb">講座</span>當天會說明完整<span class="nb">課程</span>的安排，要<span class="nb">不要</span>接續由你<span class="nb">自己</span>決定。</p></details>
-  <details><summary><span class="nb">報名</span>後<span class="nb">怎麼</span>拿到參加連結？</summary>
-    <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：<span class="nb">報名</span>後的通知<span class="nb">方式</span>與時間</p><p class="tip">信箱？LINE？<span class="nb">什麼</span><span class="nb">時候</span>寄？</p></div></p></details>
+  <details><summary><span class="nb">可以</span>先試聽嗎？</summary>
+    <p><span class="nb">可以</span>。<span class="i">2027</span>/<span class="i">1</span>/<span class="i">10</span>（日）有<span class="nb">一場</span>免費<span class="nb">講座</span>，聽完再決定要<span class="nb">不要</span>上完整<span class="nb">課程</span>。</p></details>
+  <details><summary>當天不能上課<span class="nb">怎麼</span>辦？</summary>
+    <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：<span class="nb">有沒有</span>回看、能看多久</p><p class="tip">影響很多人買不買，最好寫清楚。</p></div></p></details>
+  <details><summary><span class="nb">報名</span>付款後<span class="nb">怎麼</span>拿到上課連結？</summary>
+    <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：付款後的通知<span class="nb">方式</span>與時間</p><p class="tip">信箱？LINE？<span class="nb">什麼</span><span class="nb">時候</span>寄？</p></div></p></details>
 </section>
 
 <!-- ═══ 15 收口 ═══ -->
-<section id="join" style="padding-top:12px">
+<section style="padding-top:12px">
   <div class="final">
     <h2><span class="nb">看懂</span><span class="nb">一個人</span>，比說服他容易</h2>
-    <p>這場免費，<span class="i">100</span> 席，線上直播。
+    <p><span class="i">5</span> 堂課，<span class="i">100</span> 個<span class="nb">名額</span>。
       <br>你只要帶<span class="nb">一個</span>最近讓你頭痛的人來對照<span class="nb">就好</span>。</p>
-    <a class="btn lg" href="#">立即免費<span class="nb">報名</span></a>
+    <a class="btn lg buy" href="#">立即<span class="nb">報名</span>・線上付款</a>
     <div class="slogan">騰飛成長，成就無限<span class="nb">可能</span>的<span class="nb">自己</span>。</div>
   </div>
-  <div class="todo"><span class="tag">素材待補</span><p class="what">所有「<span class="nb">報名</span>」按鈕要接到<span class="nb">哪裡</span></p><p class="tip">騰飛的<span class="nb">報名</span>系統連結？表單？LINE？整頁有 <span class='nb'>4 個 CTA</span>，都接<span class="nb">同一個</span><span class="nb">地方</span>。</p></div>
+
 </section>
 
 </div>
