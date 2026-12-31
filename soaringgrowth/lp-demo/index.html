@@ -405,6 +405,45 @@ footer p{margin-top:12px; line-height:1.95}
 .ls summary > b{flex:none; width:34px; height:34px; border-radius:9px; background:#003d90;
   color:#fff; display:grid; place-items:center; font-size:14px; font-weight:700}
 .ls i{display:block; font-style:normal; font-size:14px; color:#475569; font-weight:700}
+/* ── 元素標籤：場景 → 星座 ──────────────────────────────────
+   老師 2026-12-31：「12 星座的應用場景太少，狀況寫了但解法沒用星座解。」色票沿用〈重點一〉那四張元素卡，整頁同一把鑰匙。
+   ⚠️ .ets 是 flex，裡面只能放會被當成項目的元素，別直接塞文字。 */
+.ets{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ets > s{text-decoration:none; color:#475569; font-size:14px; opacity:.6}
+.et{display:inline-flex; align-items:center; gap:6px; font-style:normal}
+.et > b{flex:none; width:23px; height:23px; border-radius:7px;
+  background:var(--ec); color:#fff; font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center}
+.et > i{font-style:normal; font-size:14px; font-weight:700;
+  color:var(--ec); line-height:1.4; letter-spacing:.02em}
+/* 共鳴四卡：卡底一行，標出是哪兩個元素在拉扯 */
+.mom > .ets{margin-top:14px; padding-top:13px; border-top:1px solid #e2e8f0;
+  justify-content:center}
+/* chip：文字在上、元素在下 */
+.mi{flex-direction:column; gap:9px}
+.mi > .ets{justify-content:center; align-items:flex-start}
+.mi .et > b{margin-top:1px}
+/* ⚠️ 窄螢幕上 .ets 一換行，中間那個 ⇄ 會被擠到第一行尾巴。改成直式，⇄ 就自然落在兩組中間。 */
+@media(max-width:620px){
+  .mom > .ets{flex-direction:column; gap:7px}
+  .mom > .ets > s{font-size:16px; opacity:.45}
+}
+
+/* ── 早鳥倒數 ── */
+.cd{background:#fff7ed; border:1px solid #f2dfc4; border-radius:12px;
+  padding:12px 14px; margin-bottom:15px; text-align:center}
+.cd.over{background:#f1f5f9; border-color:#e2e8f0}
+.cdl{font-size:13px; font-weight:700; color:#f97415; letter-spacing:.04em}
+.cd.over .cdl{color:#475569}
+.cdn{display:flex; justify-content:center; gap:7px; margin-top:7px}
+.cdn > span{display:flex; align-items:baseline; gap:2px;
+  font-size:12px; color:#475569; font-weight:500}
+.cdn > span > b{font-size:25px; font-weight:800; color:#0f286e;
+  font-family:Inter,sans-serif; font-variant-numeric:tabular-nums;
+  min-width:32px; display:inline-block}
+.cdn > .done{font-size:15px; font-weight:700; color:#475569}
+.cdd{margin-top:7px; font-size:13px; color:#475569}
+
 .ptag{display:inline-block; background:#f97415; color:#fff; font-size:13px;
   font-weight:700; padding:4px 13px; border-radius:999px; letter-spacing:.04em;
   margin-bottom:11px}
@@ -479,13 +518,13 @@ footer p{margin-top:12px; line-height:1.95}
 </div></div>
 
 <!-- ═══ 2 社會證明條 ═══ -->
-<div class="proof"><b class="i">100</b> 人已<span class="nb">報名</span></div>
+<div class="proof"><b class="i">100</b> 人已<span class="nb">報名</span>　·　早鳥優惠至 <b class="i">1</b>/<b class="i">10</b></div>
 
 <!-- ═══ 3 HERO：痛點問句當 H1，不是課名當 H1 ═══ -->
 <header class="hero" id="top"><div class="wrap">
   <div class="hgrid"><div class="htxt">
-  <span class="badge"><span class="i">12</span><span class="nb">星座</span>識人課・線上直播</span>
-  <h1>學會<span class="nb">看懂</span><span class="nb">一個人</span>，<br><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></h1>
+  <span class="badge"><span class="i">5</span> 堂線上直播課・<span class="i">2027</span> 年 <span class="i">2</span> 月開課</span>
+  <h1>用 <span class="i">12</span> <span class="nb">星座</span><br>學會<span class="nb">看懂</span><span class="nb">一個人</span><br><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></h1>
   <p class="lead"><span class="i">5</span> 堂課，從<span class="nb">工作</span><span class="nb">節奏</span>、<span class="nb">信任方式</span>到<span class="nb">情緒地雷</span>，<span class="nb">一次</span><span class="nb">看懂</span>。<br>
     <span class="nb">不是</span>你不夠努力，是<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
 
@@ -512,10 +551,10 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
   <div class="moms">
-    <div class="mom"><img src="img/m1.jpg" alt="一起工作，卻總是節奏不合？" loading="lazy"><p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p></div>
-    <div class="mom"><img src="img/m2.jpg" alt="明明說清楚了，他卻聽不進去？" loading="lazy"><p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p></div>
-    <div class="mom"><img src="img/m3.jpg" alt="有人熱情靠近，有人需要空間？" loading="lazy"><p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p></div>
-    <div class="mom"><img src="img/m4.jpg" alt="同一件事，重視的點卻不同？" loading="lazy"><p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p></div>
+    <div class="mom"><img src="img/m1.jpg" alt="一起工作，卻總是節奏不合？" loading="lazy"><p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em><s>⇄</s><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
+    <div class="mom"><img src="img/m2.jpg" alt="明明說清楚了，他卻聽不進去？" loading="lazy"><p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em><s>⇄</s><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
+    <div class="mom"><img src="img/m3.jpg" alt="有人熱情靠近，有人需要空間？" loading="lazy"><p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em><s>⇄</s><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
+    <div class="mom"><img src="img/m4.jpg" alt="同一件事，重視的點卻不同？" loading="lazy"><p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em><s>⇄</s><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
   </div>
   <p class="aft">差異，值得被看見。</p>
 </div></section>
@@ -561,10 +600,10 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="q">「我喜歡<span class="nb">這樣</span>被對待，<span class="nb">所以</span>我也<span class="nb">這樣</span>對<span class="nb">別人</span>」</div>
     <p>很多人際<span class="nb">問題</span><span class="nb">都是</span>從這句話開始的。<span class="nb">有人</span>需要陪伴，<span class="nb">有人</span>需要空間；<span class="nb">有人</span>一見如故，<span class="nb">有人</span>要觀察很久才會信任。你<span class="nb">覺得</span>他冷淡，<span class="nb">可能</span>只是他的親近<span class="nb">方式</span>跟你不<span class="nb">一樣</span>。</p>
     <div class="mini">
-      <div class="mi"><span><span class="nb">有人</span>需要陪伴</span></div>
-      <div class="mi"><span><span class="nb">有人</span>需要空間</span></div>
-      <div class="mi"><span><span class="nb">有人</span>重視交流</span></div>
-      <div class="mi"><span><span class="nb">有人</span>要觀察很久</span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要陪伴</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要空間</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
+      <div class="mi"><span><span class="nb">有人</span>重視交流</span><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em></span></div>
+      <div class="mi"><span><span class="nb">有人</span>要觀察很久</span><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
     </div>
   </div>
 
@@ -582,12 +621,12 @@ footer p{margin-top:12px; line-height:1.95}
         <p class="n">先確認狀態，再提供支持與合作空間。</p></div>
     </div>
     <div class="mini six">
-      <div class="mi"><span>喜歡直接</span></div>
-      <div class="mi"><span>要先聽原因</span></div>
-      <div class="mi"><span>在意語氣</span></div>
-      <div class="mi"><span>不喜歡被命令</span></div>
-      <div class="mi"><span>需要選擇權</span></div>
-      <div class="mi"><span><span class="nb">感受</span>先被接住</span></div>
+      <div class="mi"><span>喜歡直接</span><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em></span></div>
+      <div class="mi"><span>要先聽原因</span><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
+      <div class="mi"><span>在意語氣</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
+      <div class="mi"><span>不喜歡被命令</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
+      <div class="mi"><span>需要選擇權</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
+      <div class="mi"><span><span class="nb">感受</span>先被接住</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
     </div>
   </div>
 
@@ -780,6 +819,11 @@ footer p{margin-top:12px; line-height:1.95}
 
     <div class="price">
       <div class="ptag">早鳥優惠</div>
+      <div class="cd" data-deadline="2027-01-10T23:59:59+08:00">
+        <div class="cdl">早鳥倒數</div>
+        <div class="cdn"><span><b>--</b>天</span><span><b>--</b>時</span><span><b>--</b>分</span><span><b>--</b>秒</span></div>
+        <div class="cdd"><span class="i">1</span>/<span class="i">10</span>（日）<span class="i">23</span>:<span class="i">59</span> 截止，<span class="nb">之後</span>恢復原價</div>
+      </div>
       <div class="pline"><span class="was">原價 NT$ <b class="i">5,200</b></span>
         <span class="now">NT$ <b class="i">4,680</b></span></div>
       <div class="psave">省 NT$ <b class="i">520</b>　·　每堂<span class="nb">不到</span> NT$ <b class="i">940</b></div>
@@ -794,7 +838,7 @@ footer p{margin-top:12px; line-height:1.95}
     </div>
   </div>
 
-  <div class="todo"><span class="tag">素材待補</span><p class="what">早鳥截止日、結帳連結、實收付款<span class="nb">方式</span>、退費條件</p><p class="tip">價格已填（原價 5,200／早鳥 4,680）。還缺<span class="nb">四樣</span>：①🔴 早鳥到<span class="nb">哪一天</span>截止——<span class="nb">沒有</span>截止日，「早鳥」<span class="nb">兩個</span>字就<span class="nb">不會</span>催人下單 ②「立即<span class="nb">報名</span>・線上付款」要接到哪個結帳頁 ③實際收<span class="nb">哪幾種</span>付款（頁上先寫信用卡・轉帳・超商，請確認） ④不滿意<span class="nb">怎麼</span>辦——<span class="nb">沒有</span>退費說明，按鈕按下去的人會少很多。</p></div>
+  <div class="todo"><span class="tag">素材待補</span><p class="what">結帳連結、實收付款<span class="nb">方式</span>、退費條件</p><p class="tip">價格與早鳥截止日已填（5,200／4,680，1/10 截止）。還缺<span class="nb">三樣</span>：①「立即<span class="nb">報名</span>・線上付款」要接到哪個結帳頁 ②實際收<span class="nb">哪幾種</span>付款（頁上先寫信用卡・轉帳・超商，請確認） ③不滿意<span class="nb">怎麼</span>辦——<span class="nb">沒有</span>退費說明，按鈕按下去的人會少很多。</p></div>
 
   <p class="soft">還不確定適不適合你？
     <a href="#">先來聽 <span class="i">1</span>/<span class="i">10</span>（日）那場免費<span class="nb">講座</span></a>，聽完再決定。</p>
@@ -844,5 +888,30 @@ footer p{margin-top:12px; line-height:1.95}
     愛德恩有限公司（統編 <span class="i">83485992</span>）</p>
 </div></footer>
 
+<script>
+(function(){
+  var el = document.querySelector('.cd');
+  if (!el) return;
+  var end = new Date(el.getAttribute('data-deadline')).getTime();
+  var box = el.querySelector('.cdn');
+  var num = box.querySelectorAll('b');
+  function tick(){
+    var left = end - Date.now();
+    if (left <= 0) {
+      el.className = 'cd over';
+      el.querySelector('.cdl').textContent = '早鳥優惠已結束';
+      box.innerHTML = '<span class="done">目前為原價 NT$ 5,200</span>';
+      var d = el.querySelector('.cdd'); if (d) d.remove();
+      return;
+    }
+    var s = Math.floor(left / 1000);
+    var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600),
+             Math.floor(s % 3600 / 60), s % 60];
+    for (var i = 0; i < 4; i++) num[i].textContent = (v[i] < 10 ? '0' : '') + v[i];
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
 </body>
 </html>
