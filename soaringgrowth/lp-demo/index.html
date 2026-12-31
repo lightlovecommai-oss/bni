@@ -8,7 +8,7 @@
 <meta name="description" content="學會看懂一個人真正要的是什麼。5 堂 90 分鐘線上直播，從工作節奏、信任方式到情緒地雷。朱易明占星老師主講。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box; margin:0; padding:0}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
@@ -127,6 +127,47 @@ p + p{margin-top:13px}
   .fs > b{display:inline-block; min-width:26px}
   .fs > span{margin-top:0}
 }
+/* ── 12 星座符號 ──────────────────────────────────────────────
+   符號一律要跟著 &#xFE0E;（文字變體選擇器）出檔，否則 Chrome／Safari
+   會改用彩色 emoji 字體，整排變成糖果貼紙，顏色也吃不進 CSS。 */
+.hgrid{display:grid; grid-template-columns:1fr 276px; gap:30px; align-items:center}
+.zring{width:276px; height:276px; font-family:"Noto Sans Symbols 2",sans-serif}
+.zrow{display:none}
+@media(max-width:900px){
+  .hgrid{grid-template-columns:1fr; gap:0}
+  .zring{display:none}
+  .zrow{display:flex; justify-content:space-between; margin:24px 0 0;
+    padding:14px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px}
+  .zrow > i{font-style:normal; font-size:21px; line-height:1;
+    font-family:"Noto Sans Symbols 2","Noto Sans TC",sans-serif}
+}
+.zs{display:flex; justify-content:center; gap:10px; margin-top:13px;
+  padding-top:12px; border-top:1px solid rgba(255,255,255,.28)}
+.zs > i{font-style:normal; display:block; text-align:center; line-height:1.25;
+  font-size:19px; font-family:"Noto Sans Symbols 2","Noto Sans TC",sans-serif}
+.zs > i > em{font-style:normal; display:block; font-size:11px; opacity:.9;
+  font-weight:500; letter-spacing:.02em; font-family:"Noto Sans TC",sans-serif}
+/* ── 圖示 ─────────────────────────────────────────────
+   全部 24×24、只描邊、吃 currentColor，所以同一支可以上任何顏色。
+   ⚠️ 線寬寫在 .ic 上（不是各支路徑裡），放大縮小時線才不會跟著變粗細。 */
+.sprite{position:absolute; width:0; height:0; overflow:hidden}
+.ic{width:24px; height:24px; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.pic{color:#f97415; width:28px; height:28px; margin-bottom:11px}
+.nic{color:#f97415; width:26px; height:26px; margin-bottom:8px}
+.fic{color:#003d90; width:26px; height:26px; margin-bottom:9px}
+
+/* 小圖示卡：重點二的四種關係需求、重點三的六種接收偏好 */
+.mini{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px}
+.mini.six{grid-template-columns:repeat(3,1fr)}
+.mi{display:flex; flex-direction:column; align-items:center; gap:7px;
+  background:#eef4ff; border-radius:12px; padding:15px 8px; text-align:center}
+.mi > .ic{color:#003d90}
+.mi > span{font-size:15px; font-weight:700; color:#0f286e; line-height:1.4}
+@media(max-width:620px){
+  .mini, .mini.six{grid-template-columns:repeat(2,1fr)}
+  .mi > span{font-size:14px}
+}
 .four-pt{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px}
 .four-pt > span{background:#003d90; color:#fff; border-radius:8px;
   padding:8px 14px; font-size:15px; font-weight:700}
@@ -137,8 +178,9 @@ p + p{margin-top:13px}
 /* ⚠️ .pain 是 flex，所以它裡面只能有「一個」子元素。出檔時 釘數量詞() 會自動把詞包成 <span class="nb">，若卡片直接裝文字，那些 span 會變成一個一個的 flex 項目、各自佔一欄——字就被打散了。文字一律包進 <p>。同一個坑已經踩過三次：.facts span、.el span、這裡。
    🔴 規則：會自動包 span 的頁，display:flex/grid 不能下在「直接裝文字」的容器上，選擇器也一律用子代 `>`。 */
 .pain{background:#fff; border-radius:14px; padding:22px 20px;
+  flex-direction:column; align-items:flex-start !important; justify-content:center;
   box-shadow:0 6px 20px rgba(0,0,0,.18);
-  display:flex; align-items:center; min-height:124px}
+  display:flex; align-items:center; min-height:150px}
 .band-d .pain p{color:#0f1729; font-size:18px; font-weight:500; margin:0}
 
 /* ── 5 情境劇場 ── */
@@ -293,6 +335,9 @@ footer p{margin-top:12px; line-height:1.95}
   12<span class="nb">星座</span>識人課招生<span class="nb">講座</span>。<b>橘色虛線框</b>是等素材的位置。
 </div></div>
 
+<!-- ═══ 0 圖示庫：全部 24×24、只描邊、吃 currentColor ═══ -->
+<svg class="sprite" aria-hidden="true"><defs><g id="ic-target"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></g><g id="ic-clock"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.5 2.1"/></g><g id="ic-heart"><path d="M12 20.3S4.6 15.6 4.6 10.6A3.9 3.9 0 0 1 12 8.4a3.9 3.9 0 0 1 7.4 2.2c0 5-7.4 9.7-7.4 9.7z"/></g><g id="ic-people"><circle cx="9.2" cy="9" r="3"/><path d="M3.6 19c0-3 2.5-4.9 5.6-4.9s5.6 1.9 5.6 4.9"/><circle cx="17" cy="10" r="2.2"/><path d="M16.2 14.3c2.3.2 4.2 1.9 4.2 4.7"/></g><g id="ic-space"><path d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/></g><g id="ic-chat"><path d="M3.8 5.4h16.4v9.8h-9.6L6 18.9v-3.7H3.8z"/><path d="M8 10.3h8"/></g><g id="ic-eye"><path d="M2.4 12S6 6.4 12 6.4 21.6 12 21.6 12 18 17.6 12 17.6 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.5"/></g><g id="ic-arrow"><path d="M4 12h13M12.8 7.3 17.5 12l-4.7 4.7"/></g><g id="ic-bulb"><path d="M12 3.2a5.6 5.6 0 0 0-3.4 10v2.3h6.8v-2.3A5.6 5.6 0 0 0 12 3.2z"/><path d="M9.8 18.6h4.4M10.6 21h2.8"/></g><g id="ic-wave"><path d="M5.4 9.4a4.2 4.2 0 0 1 0 5.2M9 6.8a7.8 7.8 0 0 1 0 10.4M12.6 4.3a11.3 11.3 0 0 1 0 15.4"/></g><g id="ic-ban"><circle cx="12" cy="12" r="8.6"/><path d="M6 18 18 6"/></g><g id="ic-list"><path d="M4.2 7.2h3.2v3.2H4.2zM4.2 13.8h3.2V17H4.2zM10.6 8.8h9.2M10.6 15.4h9.2"/></g><g id="ic-shield"><path d="M12 3.2 19.2 6v5.2c0 4.3-3 7.9-7.2 9.4-4.2-1.5-7.2-5.1-7.2-9.4V6z"/></g><g id="ic-star"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/></g><g id="ic-plane"><path d="M21 3.2 3.6 10.9l6.9 2.6 2.6 6.9z"/><path d="m10.5 13.5 10.5-10.3"/></g><g id="ic-link"><circle cx="9.3" cy="12" r="4.4"/><circle cx="14.7" cy="12" r="4.4"/></g><g id="ic-check"><circle cx="12" cy="12" r="8.6"/><path d="m8.1 12.2 2.7 2.7 5.1-5.5"/></g><g id="ic-peak"><path d="M2.6 19.2 9.2 9.4l3.8 4.9 3.2-4.3 6.2 9.2z"/></g><g id="ic-handup"><path d="M7.5 20h7.1c1.4 0 2.3-.8 2.7-2l1.6-4.6c.3-1-.2-1.8-1.2-1.8h-4.3l.8-3.6c.2-1.1-.4-2-1.4-2-.6 0-1 .3-1.3.9L8.3 12"/><path d="M4.4 11.6h3.1V20H4.4z"/></g></defs></svg>
+
 <!-- ═══ 1 頂部導覽：logo ＋ 錨點 ＋ 常駐 CTA ═══ -->
 <div class="topbar"><div class="in">
   <a class="logo" href="#top" style="text-decoration:none">
@@ -313,6 +358,7 @@ footer p{margin-top:12px; line-height:1.95}
 
 <!-- ═══ 3 HERO：痛點問句當 H1，不是課名當 H1 ═══ -->
 <header class="hero" id="top"><div class="wrap">
+  <div class="hgrid"><div class="htxt">
   <span class="badge"><span class="i">12</span><span class="nb">星座</span>識人課・線上直播</span>
   <h1>學會<span class="nb">看懂</span><span class="nb">一個人</span>，<br><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></h1>
   <p class="lead"><span class="i">5</span> 堂課，從<span class="nb">工作</span><span class="nb">節奏</span>、<span class="nb">信任方式</span>到<span class="nb">情緒地雷</span>，<span class="nb">一次</span><span class="nb">看懂</span>。<br>
@@ -327,10 +373,31 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="facts">
     <span><span class="i">5</span> 堂 × <span class="i">90</span> 分鐘</span>
     <span><span class="i">2027</span> 年 <span class="i">2</span> 月開課</span>
-    <span>ZOOM 線上直播</span><span>台灣／美西時間都有場次</span>
+    <span>ZOOM 線上直播</span><span>台灣時間晚上開課</span>
   </div>
 
   <div class="cta-row"><a class="btn lg" href="#join">看方案與<span class="nb">報名</span></a></div>
+  </div>
+  <svg class="zring" viewBox="0 0 276 276" aria-hidden="true">
+    <circle cx="138" cy="138" r="108" fill="none" stroke="#d7e3f5" stroke-width="1"/>
+    <circle cx="138" cy="138" r="74" fill="none" stroke="#e8eff9" stroke-width="1"/>
+    <text x="138.0" y="30.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♈︎</text>
+    <text x="192.0" y="44.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♉︎</text>
+    <text x="231.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♊︎</text>
+    <text x="246.0" y="138.0" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♋︎</text>
+    <text x="231.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♌︎</text>
+    <text x="192.0" y="231.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♍︎</text>
+    <text x="138.0" y="246.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♎︎</text>
+    <text x="84.0" y="231.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♏︎</text>
+    <text x="44.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♐︎</text>
+    <text x="30.0" y="138.0" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♑︎</text>
+    <text x="44.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♒︎</text>
+    <text x="84.0" y="44.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♓︎</text>
+    <text x="138" y="127" text-anchor="middle" fill="#003d90" font-size="30" font-weight="900" font-family="Inter,sans-serif" letter-spacing="0">12</text>
+    <text x="138" y="155" text-anchor="middle" fill="#475569" font-size="14" font-weight="700" letter-spacing="3" font-family="Noto Sans TC,sans-serif">種人</text>
+  </svg>
+  </div>
+  <div class="zrow"><i style="color:#f97415">♈︎</i> <i style="color:#003d90">♉︎</i> <i style="color:#193fa9">♊︎</i> <i style="color:#0f286e">♋︎</i> <i style="color:#f97415">♌︎</i> <i style="color:#003d90">♍︎</i> <i style="color:#193fa9">♎︎</i> <i style="color:#0f286e">♏︎</i> <i style="color:#f97415">♐︎</i> <i style="color:#003d90">♑︎</i> <i style="color:#193fa9">♒︎</i> <i style="color:#0f286e">♓︎</i></div>
 </div></header>
 
 <!-- ═══ 4 共鳴三條：先讓他認出自己 ═══ -->
@@ -338,9 +405,9 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
   <div class="pains">
-    <div class="pain"><p>交代得很清楚，他<span class="nb">還是</span>做成另<span class="nb">一個</span><span class="nb">樣子</span>。</p></div>
-    <div class="pain"><p>同<span class="nb">一件事</span>，<span class="nb">有人</span>要你催才會動，<span class="nb">有人</span>你一催就炸。</p></div>
-    <div class="pain"><p>明明是好意，講出口卻<span class="nb">變成</span>他<span class="nb">眼中</span>的<span class="nb">壓力</span>。</p></div>
+    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg><p>交代得很清楚，他<span class="nb">還是</span>做成另<span class="nb">一個</span><span class="nb">樣子</span>。</p></div>
+    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clock"/></svg><p>同<span class="nb">一件事</span>，<span class="nb">有人</span>要你催才會動，<span class="nb">有人</span>你一催就炸。</p></div>
+    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><p>明明是好意，講出口卻<span class="nb">變成</span>他<span class="nb">眼中</span>的<span class="nb">壓力</span>。</p></div>
   </div>
 </div></section>
 
@@ -369,10 +436,10 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="q"><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</div>
     <p><span class="nb">不是</span>誰<span class="nb">比較</span>難搞，是<span class="nb">四種</span><span class="nb">不同</span>的<span class="nb">做事</span><span class="nb">節奏</span>。<span class="nb">有人</span>要有明確期限才有動力，<span class="nb">有人</span>一被催就產生<span class="nb">壓力</span>；<span class="nb">有人</span>喜歡先衝，<span class="nb">有人</span>要先確認細節跟風險。<span class="nb">看懂</span>對方<span class="nb">屬於</span><span class="nb">哪一種</span>，很多「他故意的」就會<span class="nb">變成</span>「他本來<span class="nb">就是</span><span class="nb">這樣</span>」。</p>
     <div class="four">
-      <div class="el" style="background:#f97415"><b>火</b><span>先衝再說<br>要<span class="nb">的是</span><span class="nb">進度</span></span></div>
-      <div class="el" style="background:#003d90"><b>土</b><span>先確認<br>要<span class="nb">的是</span><span class="nb">安全感</span></span></div>
-      <div class="el" style="background:#193fa9"><b>風</b><span>先討論<br>要<span class="nb">的是</span>空間</span></div>
-      <div class="el" style="background:#0f286e"><b>水</b><span>先<span class="nb">感受</span><br>要<span class="nb">的是</span>被<span class="nb">理解</span></span></div>
+      <div class="el" style="background:#f97415"><b>火</b><span>先衝再說<br>要<span class="nb">的是</span><span class="nb">進度</span></span><div class="zs"><i>♈︎<em>牡羊</em></i><i>♌︎<em>獅子</em></i><i>♐︎<em>射手</em></i></div></div>
+      <div class="el" style="background:#003d90"><b>土</b><span>先確認<br>要<span class="nb">的是</span><span class="nb">安全感</span></span><div class="zs"><i>♉︎<em>金牛</em></i><i>♍︎<em>處女</em></i><i>♑︎<em>摩羯</em></i></div></div>
+      <div class="el" style="background:#193fa9"><b>風</b><span>先討論<br>要<span class="nb">的是</span>空間</span><div class="zs"><i>♊︎<em>雙子</em></i><i>♎︎<em>天秤</em></i><i>♒︎<em>水瓶</em></i></div></div>
+      <div class="el" style="background:#0f286e"><b>水</b><span>先<span class="nb">感受</span><br>要<span class="nb">的是</span>被<span class="nb">理解</span></span><div class="zs"><i>♋︎<em>巨蟹</em></i><i>♏︎<em>天蠍</em></i><i>♓︎<em>雙魚</em></i></div></div>
     </div>
   </div>
 
@@ -381,12 +448,26 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="no">重點二・信任</div>
     <div class="q">「我喜歡<span class="nb">這樣</span>被對待，<span class="nb">所以</span>我也<span class="nb">這樣</span>對<span class="nb">別人</span>」</div>
     <p>很多人際<span class="nb">問題</span><span class="nb">都是</span>從這句話開始的。<span class="nb">有人</span>需要陪伴，<span class="nb">有人</span>需要空間；<span class="nb">有人</span>一見如故，<span class="nb">有人</span>要觀察很久才會信任。你<span class="nb">覺得</span>他冷淡，<span class="nb">可能</span>只是他的親近<span class="nb">方式</span>跟你不<span class="nb">一樣</span>。</p>
+    <div class="mini">
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-people"/></svg><span><span class="nb">有人</span>需要陪伴</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-space"/></svg><span><span class="nb">有人</span>需要空間</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"/></svg><span><span class="nb">有人</span>重視交流</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-eye"/></svg><span><span class="nb">有人</span>要觀察很久</span></div>
+    </div>
   </div>
 
   <div class="key">
     <div class="no">重點三・<span class="nb">溝通</span></div>
     <div class="q"><span class="nb">不是</span>「我<span class="nb">有沒有</span>說清楚」，是「他<span class="nb">有沒有</span>聽進去」</div>
     <p><span class="nb">有人</span>喜歡直接，<span class="nb">有人</span>要先聽原因；<span class="nb">有人</span>在意語氣，<span class="nb">有人</span>不喜歡被命令；<span class="nb">有人</span>需要選擇權，<span class="nb">有人</span>希望<span class="nb">自己</span>的<span class="nb">感受</span>先被接住。課堂上會做「<span class="nb">一句</span>話改寫」——<span class="nb">同一句</span>話，換成對方<span class="nb">聽得進去</span>的版本。</p>
+    <div class="mini six">
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-arrow"/></svg><span>喜歡直接</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bulb"/></svg><span>要先聽原因</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wave"/></svg><span>在意語氣</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-ban"/></svg><span>不喜歡被命令</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-list"/></svg><span>需要選擇權</span></div>
+      <div class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><span><span class="nb">感受</span>先被接住</span></div>
+    </div>
   </div>
 
 <!-- ═══ 8 重點三・需求：六張編號卡 ═══ -->
@@ -395,12 +476,12 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="q">他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</div>
     <p><span class="nb">行為</span>只是<span class="nb">表面</span>。<span class="nb">安全感</span>、成就、自由、關係、認同、<span class="nb">自我實現</span>——每個人追的不<span class="nb">一樣</span>。從他的<span class="nb">抱怨</span>、生氣跟選擇裡，就<span class="nb">看得出</span>是<span class="nb">哪一個</span>。</p>
     <div class="needs">
-      <div class="need"><span class="n">01</span><b><span class="nb">安全感</span></b></div>
-      <div class="need"><span class="n">02</span><b>成就</b></div>
-      <div class="need"><span class="n">03</span><b>自由</b></div>
-      <div class="need"><span class="n">04</span><b>關係</b></div>
-      <div class="need"><span class="n">05</span><b>認同</b></div>
-      <div class="need"><span class="n">06</span><b><span class="nb">自我實現</span></b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg><b><span class="nb">安全感</span></b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg><b>成就</b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plane"/></svg><b>自由</b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-link"/></svg><b>關係</b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><b>認同</b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-peak"/></svg><b><span class="nb">自我實現</span></b></div>
     </div>
   </div>
 </div></section>
@@ -453,13 +534,13 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">這場是為誰開的</div>
   <h2><span class="nb">如果</span>你是<span class="nb">這幾種人</span>，這場會很有感</h2>
   <div class="fits">
-    <div class="fit"><b>帶人的主管</b>
+    <div class="fit"><svg class="ic fic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-handup"/></svg><b>帶人的主管</b>
       <p>你很用力帶，但同一套方法，<span class="nb">有人</span>變好、<span class="nb">有人</span><span class="nb">更<span class="nb">退縮</span></span>。</p></div>
-    <div class="fit"><b>需要跨部門協作的人</b>
+    <div class="fit"><svg class="ic fic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-link"/></svg><b>需要跨部門協作的人</b>
       <p>同<span class="nb">一件事</span>講了<span class="nb">三次</span>，<span class="nb">大家</span><span class="nb">還是</span>對不起來，<span class="nb">每次</span><span class="nb">都要重來</span><span class="nb">一遍</span>。</p></div>
-    <div class="fit"><b><span class="nb">第一線</span>業務</b>
+    <div class="fit"><svg class="ic fic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg><b><span class="nb">第一線</span>業務</b>
       <p><span class="nb">客戶</span>明明有興趣，聊得也好，<span class="nb">就是</span>推<span class="nb">不到</span>下<span class="nb">一步</span>。</p></div>
-    <div class="fit"><b><span class="nb">企業</span>內訓負責人</b>
+    <div class="fit"><svg class="ic fic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-people"/></svg><b><span class="nb">企業</span>內訓負責人</b>
       <p><span class="nb">團隊</span>的<span class="nb">溝通</span>內耗很明顯，課也上了，回去<span class="nb">還是</span>老<span class="nb">樣子</span>。</p></div>
   </div>
 </div></section>
