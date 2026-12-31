@@ -49,19 +49,76 @@ h3{font-size:19px; line-height:1.7; font-weight:700}
    量過老師那頁（funnels.atpifit.com）的節奏：10,816px 裡換了 12 次底，深色帶出現 3 次、每次 560–880px，用來把長的淺色段落切開。騰飛自己的頁是 12,160px 一個底色到底——那就是它看起來像目錄的原因。 */
 .band-w{background:#fff}
 .band-l{background:#eef3fa}
+/* ── 取自易明老師官網（dastrology.co）的視覺符號 ──────────────
+   行星標記（圓＋月牙＋傾斜光環＋小點）、蜿蜒路徑、傾斜軌道。形狀是他的，顏色換成騰飛的藍橘——老師定的：以騰飛成長學苑為主。 */
+.mark{width:46px; height:46px; fill:none; stroke:currentColor; stroke-width:3.4;
+  stroke-linecap:round; stroke-linejoin:round}
+.mark > .f{fill:currentColor; stroke:none}
+.finmark{color:#fdba74; margin-bottom:16px}
+.finmark > .mark{width:54px; height:54px; opacity:.75}
+
+/* 識人流程：他官網的 journey-line */
+.jline{display:block; width:100%; max-width:980px; height:auto; margin:26px auto 6px}
+.jline .jp{fill:none; stroke:#003d90; stroke-opacity:.3; stroke-width:2.4;
+  stroke-linecap:round; stroke-dasharray:7 7}
+.jline .jr{fill:none; stroke:#f97415; stroke-width:1.6; stroke-opacity:.55}
+.jline .jn{fill:#003d90}
+.jline .jnum{fill:#fff; font-size:16px; font-weight:700; text-anchor:middle;
+  dominant-baseline:middle; font-family:Inter,sans-serif}
+.jline .jt{fill:#0f1729; font-size:19px; font-weight:700; text-anchor:middle;
+  font-family:"Noto Sans TC",sans-serif}
+.jsteps{display:none}
+@media(max-width:760px){
+  .jline{display:none}
+  .jsteps{display:block; margin:22px 0 4px; padding-left:6px;
+    border-left:2px dashed rgba(0,61,144,.3)}
+  .js{display:flex; align-items:center; gap:13px; padding:9px 0 9px 16px;
+    margin-left:-7px}
+  .js > b{flex:none; width:32px; height:32px; border-radius:50%; background:#003d90;
+    color:#fff; font-size:15px; font-weight:700; display:flex;
+    align-items:center; justify-content:center;
+    box-shadow:0 0 0 4px #fff, 0 0 0 5.4px rgba(249,116,21,.55)}
+  .js > span{font-size:17px; font-weight:700; color:#0f1729}
+}
+
+/* 學員見證 */
+.voices{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+  margin-top:28px; text-align:left}
+.vo{margin:0; background:#fff; border-radius:16px; padding:26px 24px 22px;
+  box-shadow:0 6px 22px rgba(0,0,0,.18); position:relative}
+/* ⚠️ 引號用字元本身，不要寫 CSS 跳脫碼——Inter 沒收這個字，
+   Chrome 會畫成一個印著 201C 的缺字框。 */
+.vo::before{content:"“"; position:absolute; top:10px; right:19px;
+  font-size:62px; line-height:1; color:#f97415; opacity:.2;
+  font-family:"Noto Sans TC",serif}
+.vo > blockquote{margin:0; font-size:17px; line-height:1.95; color:#0f1729;
+  position:relative; z-index:1}
+.vo > figcaption{margin-top:16px; padding-top:14px; border-top:1px solid #e2e8f0;
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+.vo > figcaption > b{font-size:17px; color:#003d90}
+.vo > figcaption > s{text-decoration:none; font-size:14px; color:#475569}
+.vo > figcaption > em{font-style:normal; font-size:13px; color:#475569;
+  opacity:.85; width:100%}
+.vnote{margin:22px auto 0; max-width:640px; font-size:14px; line-height:1.85;
+  color:#aac6ec}
+@media(max-width:700px){ .voices{grid-template-columns:1fr} }
+
 /* ── 星圖底紋 ────────────────────────────────────────────────
    星盤環＋星座連線＋星點＋四角閃光，壓在深色帶與 hero 底下。語彙取自朱易明老師自己的視覺：騰飛課件的淡星圖、他 IG（DASTROLOGY）的星盤環。整張是一個 240×240 的 data-URI SVG，不打網路、不另外存檔。
    ⚠️ 改色時 # 一定要寫成 %23——data URI 會在井字號處被當成錨點截斷。 */
 .band-d{background:#003d90;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:420px 420px}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' preserveAspectRatio='xMidYMid slice'%3E%3Cellipse cx='720' cy='450' rx='660' ry='190' transform='rotate(-8 720 450)' fill='none' stroke='rgba(255,255,255,.085)' stroke-width='1.4'/%3E%3Cellipse cx='720' cy='450' rx='420' ry='300' transform='rotate(18 720 450)' fill='none' stroke='rgba(249,116,21,.16)' stroke-width='1.4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%, 420px 420px}
 .band-dd{background:#0f286e;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E"),
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' preserveAspectRatio='xMidYMid slice'%3E%3Cellipse cx='720' cy='450' rx='660' ry='190' transform='rotate(-8 720 450)' fill='none' stroke='rgba(255,255,255,.085)' stroke-width='1.4'/%3E%3Cellipse cx='720' cy='450' rx='420' ry='300' transform='rotate(18 720 450)' fill='none' stroke='rgba(249,116,21,.16)' stroke-width='1.4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(120% 90% at 50% 0%, rgba(120,150,230,.16), rgba(0,0,0,0) 62%);
-  background-size:420px 420px, 100% 100%}
+  background-size:100% 100%, 420px 420px, 100% 100%}
 .band-fin{background:#0f286e; padding-bottom:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:420px 420px}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' preserveAspectRatio='xMidYMid slice'%3E%3Cellipse cx='720' cy='450' rx='660' ry='190' transform='rotate(-8 720 450)' fill='none' stroke='rgba(255,255,255,.085)' stroke-width='1.4'/%3E%3Cellipse cx='720' cy='450' rx='420' ry='300' transform='rotate(18 720 450)' fill='none' stroke='rgba(249,116,21,.16)' stroke-width='1.4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M18 96 A 86 86 0 0 1 162 54'/%3E%3Cpath d='M44 128 A 58 58 0 0 0 138 96'/%3E%3Cpath d='M402 300 A 104 104 0 0 1 252 376'/%3E%3Cpath d='M26 262 L104 228 L158 294 L242 252'/%3E%3Cpath d='M196 38 L268 92 L364 58'/%3E%3Cpath d='M158 294 L268 92'/%3E%3Cpath d='M300 182 L364 58'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='26' cy='262' r='1.8'/%3E%3Ccircle cx='104' cy='228' r='2.6'/%3E%3Ccircle cx='158' cy='294' r='1.8'/%3E%3Ccircle cx='242' cy='252' r='2.2'/%3E%3Ccircle cx='196' cy='38' r='2.2'/%3E%3Ccircle cx='268' cy='92' r='1.7'/%3E%3Ccircle cx='364' cy='58' r='2.7'/%3E%3Ccircle cx='300' cy='182' r='2'/%3E%3Ccircle cx='396' cy='166' r='1.4'/%3E%3Ccircle cx='62' cy='372' r='1.7'/%3E%3Ccircle cx='214' cy='404' r='2'/%3E%3Ccircle cx='8' cy='148' r='1.3'/%3E%3Ccircle cx='336' cy='268' r='1.5'/%3E%3Ccircle cx='128' cy='146' r='1.4'/%3E%3Ccircle cx='410' cy='392' r='1.6'/%3E%3Ccircle cx='76' cy='52' r='1.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M378 128 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z'/%3E%3Cpath d='M88 318 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z'/%3E%3Cpath d='M248 158 l1.9 4.8 4.8 1.9 -4.8 1.9 -1.9 4.8 -1.9 -4.8 -4.8 -1.9 4.8 -1.9z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%, 420px 420px}
 .band-d h2, .band-dd h2, .band-fin h2{color:#fff}
 .band-d .kick, .band-dd .kick, .band-fin .kick{color:#fdba74}
 .band-d p, .band-dd p, .band-fin p{color:#c7d7f2}
@@ -140,9 +197,16 @@ p + p{margin-top:13px}
 /* ── 12 星座符號 ──────────────────────────────────────────────
    符號一律要跟著 &#xFE0E;（文字變體選擇器）出檔，否則 Chrome／Safari
    會改用彩色 emoji 字體，整排變成糖果貼紙，顏色也吃不進 CSS。 */
-.hgrid{display:grid; grid-template-columns:1fr 372px; gap:32px; align-items:center}
+.hgrid{display:grid; grid-template-columns:1fr 300px; gap:30px; align-items:center}
+.zring{width:300px; height:300px; font-family:"Noto Sans Symbols 2",sans-serif}
+.zrow{display:none}
 @media(max-width:900px){
   .hgrid{grid-template-columns:1fr; gap:0}
+  .zring{display:none}
+  .zrow{display:flex; justify-content:space-between; margin:24px 0 0;
+    padding:14px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px}
+  .zrow > i{font-style:normal; font-size:21px; line-height:1;
+    font-family:"Noto Sans Symbols 2","Noto Sans TC",sans-serif}
 }
 .zs{display:flex; justify-content:center; gap:10px; margin-top:13px;
   padding-top:12px; border-top:1px solid rgba(255,255,255,.28)}
@@ -177,9 +241,6 @@ p + p{margin-top:13px}
   .mi > span{font-size:14px}
 }
 /* 朱易明老師自己的課件圖（取自騰飛官網該堂課頁，原檔 1280×1920） */
-.lsimg{display:block; width:100%; max-width:430px; margin:6px 0 20px 47px;
-  border:1px solid #e2e8f0; border-radius:10px}
-@media(max-width:620px){ .lsimg{margin-left:0; max-width:100%} }
 
 /* 一句話改寫：上下對照 */
 .rw{margin-top:20px}
@@ -193,23 +254,16 @@ p + p{margin-top:13px}
 .rw .l{margin:0; font-size:19px; font-weight:700; color:#0f286e; line-height:1.7}
 .rw .n{margin:7px 0 0; font-size:15px; color:#475569; line-height:1.75}
 /* 朱易明老師自己的插畫與圖表（取自騰飛官網該堂課頁） */
-.hart{width:100%; height:auto; border-radius:16px; display:block}
-@media(max-width:900px){ .hart{margin-top:24px; max-width:560px} }
 
 .moms{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
   margin-top:28px; text-align:left}
-.mom{background:#fff; border-radius:14px; padding:0 0 20px;
+.mom{background:#fff; border-radius:14px; padding:24px 22px 22px;
   box-shadow:0 6px 20px rgba(0,0,0,.2); overflow:hidden}
-.mom > img{width:100%; height:auto; display:block}
-.mom > .q2{margin:16px 20px 0; font-size:19px; font-weight:700;
+.mom > .q2{margin:13px 0 0; font-size:19px; font-weight:700;
   color:#0f286e; line-height:1.65}
-.mom > .n2{margin:7px 20px 0; font-size:15px; color:#475569; line-height:1.7}
+.mom > .n2{margin:7px 0 0; font-size:15px; color:#475569; line-height:1.7}
 @media(max-width:700px){ .moms{grid-template-columns:1fr} }
 
-.flowimg{display:block; width:100%; max-width:470px; height:auto;
-  margin:20px auto 4px; border:1px solid #e2e8f0; border-radius:12px}
-.framimg{display:block; width:100%; max-width:410px; height:auto;
-  margin:22px auto 4px; border:1px solid #e2e8f0; border-radius:12px}
 .four-pt{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px}
 .four-pt > span{background:#003d90; color:#fff; border-radius:8px;
   padding:8px 14px; font-size:15px; font-weight:700}
@@ -420,9 +474,26 @@ footer p{margin-top:12px; line-height:1.95}
 
   <div class="cta-row"><a class="btn lg" href="#join">看方案與<span class="nb">報名</span></a></div>
   </div>
-  <img class="hart" src="img/hero.jpg" width="980" height="720"
-    alt="12星座識人課主視覺" fetchpriority="high">
+  <svg class="zring" viewBox="0 0 276 276" aria-hidden="true">
+    <circle cx="138" cy="138" r="108" fill="none" stroke="#d7e3f5" stroke-width="1"/>
+    <circle cx="138" cy="138" r="74" fill="none" stroke="#e8eff9" stroke-width="1"/>
+    <text x="138.0" y="30.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♈︎</text>
+    <text x="192.0" y="44.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♉︎</text>
+    <text x="231.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♊︎</text>
+    <text x="246.0" y="138.0" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♋︎</text>
+    <text x="231.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♌︎</text>
+    <text x="192.0" y="231.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♍︎</text>
+    <text x="138.0" y="246.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♎︎</text>
+    <text x="84.0" y="231.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♏︎</text>
+    <text x="44.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♐︎</text>
+    <text x="30.0" y="138.0" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♑︎</text>
+    <text x="44.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♒︎</text>
+    <text x="84.0" y="44.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♓︎</text>
+    <text x="138" y="127" text-anchor="middle" fill="#003d90" font-size="30" font-weight="900" font-family="Inter,sans-serif" letter-spacing="0">12</text>
+    <text x="138" y="155" text-anchor="middle" fill="#475569" font-size="14" font-weight="700" letter-spacing="3" font-family="Noto Sans TC,sans-serif">種人</text>
+  </svg>
   </div>
+  <div class="zrow"><i style="color:#f97415">♈︎</i> <i style="color:#003d90">♉︎</i> <i style="color:#193fa9">♊︎</i> <i style="color:#0f286e">♋︎</i> <i style="color:#f97415">♌︎</i> <i style="color:#003d90">♍︎</i> <i style="color:#193fa9">♎︎</i> <i style="color:#0f286e">♏︎</i> <i style="color:#f97415">♐︎</i> <i style="color:#003d90">♑︎</i> <i style="color:#193fa9">♒︎</i> <i style="color:#0f286e">♓︎</i></div>
 </div></header>
 
 <!-- ═══ 4 共鳴三條：先讓他認出自己 ═══ -->
@@ -430,14 +501,10 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
   <div class="moms">
-    <div class="mom"><img src="img/m1.jpg" width="560" height="300" alt="" loading="lazy">
-      <p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p></div>
-    <div class="mom"><img src="img/m2.jpg" width="560" height="300" alt="" loading="lazy">
-      <p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p></div>
-    <div class="mom"><img src="img/m3.jpg" width="560" height="300" alt="" loading="lazy">
-      <p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p></div>
-    <div class="mom"><img src="img/m4.jpg" width="560" height="300" alt="" loading="lazy">
-      <p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p></div>
+    <div class="mom"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clock"/></svg><p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p></div>
+    <div class="mom"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"/></svg><p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p></div>
+    <div class="mom"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-space"/></svg><p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p></div>
+    <div class="mom"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg><p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p></div>
   </div>
   <p class="aft">差異，值得被看見。</p>
 </div></section>
@@ -461,9 +528,6 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="four-pt">
     <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任<span class="nb">開關</span></span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
   </div>
-
-  <img class="framimg" src="img/diff.jpg" width="880" height="1320"
-    alt="問題可能不是誰不好，而是彼此不同" loading="lazy">
 
   <div class="key">
     <div class="no">重點一・識人</div>
@@ -569,7 +633,13 @@ footer p{margin-top:12px; line-height:1.95}
 <section class="band-d"><div class="wrap">
   <div class="kick"><span class="nb">別人</span>聽完<span class="nb">之後</span></div>
   <h2>他們後來<span class="nb">怎麼</span>樣了</h2>
-  <div class="todo"><span class="tag">素材待補</span><p class="what"><span class="nb">學員</span>回饋 3–5 則：對話截圖、文字回饋或短影片都<span class="nb">可以</span></p><p class="tip">🔴 <span class="nb">這一塊</span>是整頁的承重牆，<span class="nb">不要</span>省。前面<span class="nb">三個</span>重點<span class="nb">都是</span>「我們說」，<span class="nb">這一塊</span>是「<span class="nb">別人</span>說」——少了它，上面講得再好都只是<span class="nb">自己</span>說<span class="nb">自己</span>好。每一則請附：姓名或暱稱、身分、他<span class="nb">改變了</span><span class="nb">什麼</span>。</p></div>
+  <div class="voices">
+    <figure class="vo"><blockquote>學占星還有個好處：拿到好友星盤時，能快速看見<span class="nb">自己</span>平時沒察覺的那一面，也能更懂對方內心較敏感的點。相處起來，除了能避開對方的雷區，自然也更懂得了解對方<span class="nb">需求</span>。</blockquote><figcaption><b>弱弱</b><s>設計師</s><em>2023 年 12 月認識易明<span class="nb">老師</span></em></figcaption></figure>
+    <figure class="vo"><blockquote>當時是資深櫃姐，易明<span class="nb">老師</span>說我很適合當<span class="nb">老師</span>，當時想說：我是櫃姐耶，從事銷售<span class="nb">工作</span>，<span class="nb">怎麼</span>會當<span class="nb">老師</span>？結果我<span class="nb">自己</span>去進修美業，後來<span class="nb">真的</span>當了美業<span class="nb">老師</span>。</blockquote><figcaption><b>小菁</b><em>2020 年認識易明<span class="nb">老師</span></em></figcaption></figure>
+    <figure class="vo"><blockquote>他的教學風格非常活潑，擅長用「人話」把複雜的概念講得淺顯易懂，完全<span class="nb">不會</span>咬文嚼字，就算是初學者也能輕鬆上手。</blockquote><figcaption><b>Joy</b><s>性學／性平講師</s><em>2015 年左右認識易明<span class="nb">老師</span></em></figcaption></figure>
+    <figure class="vo"><blockquote><span class="nb">老師</span>很專業，且也會透過提問多了解你，透過交流<span class="nb">溝通</span>了解你的實際狀況，再給妳建議方向。</blockquote><figcaption><b>拉拉</b><s>服務業</s><em>2025 年認識易明<span class="nb">老師</span></em></figcaption></figure>
+  </div>
+  <p class="vnote">以上取自易明<span class="nb">老師</span>官網的<span class="nb">學員</span>心得。這幾則談<span class="nb">的是</span>星盤解析與他的<span class="nb">課程</span>本身，<span class="nb">不是</span><span class="nb">這一場</span><span class="nb">講座</span>——騰飛若收到這門課的回饋，換上去更有力。</p>
 </div></section>
 
 <!-- ═══ 12 適合誰：讓他確認自己是對的人 ═══ -->
@@ -610,8 +680,21 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">方案</div>
   <h2>你會拿到<span class="nb">什麼</span></h2>
   <p class="flead"><span class="nb">五堂</span>上完，你帶走的<span class="nb">不是</span>一張 <span class="i">12</span> 組特質表，是一套<span class="nb">用得上</span>的流程：</p>
-  <img class="flowimg" src="img/flow2.jpg" width="860" height="776"
-    alt="識人流程：看性格、看行動、看需求、看情境、選擇相處方式" loading="lazy">
+  <svg class="jline" viewBox="0 0 1200 150" aria-hidden="true">
+    <path class="jp" d="M 8 100 C 50 100, 70 100, 110 100 C 190 100, 275 52, 355 52 C 435 52, 520 100, 600 100 C 680 100, 765 52, 845 52 C 925 52, 1010 100, 1090 100 C 1130 100, 1165 100, 1192 100"/>
+    <circle class="jr" cx="110" cy="100" r="21"/><circle class="jn" cx="110" cy="100" r="15"/><text class="jnum" x="110" y="101">1</text><text class="jt" x="110" y="144">看性格</text>
+    <circle class="jr" cx="355" cy="52" r="21"/><circle class="jn" cx="355" cy="52" r="15"/><text class="jnum" x="355" y="53">2</text><text class="jt" x="355" y="18">看行動</text>
+    <circle class="jr" cx="600" cy="100" r="21"/><circle class="jn" cx="600" cy="100" r="15"/><text class="jnum" x="600" y="101">3</text><text class="jt" x="600" y="144">看需求</text>
+    <circle class="jr" cx="845" cy="52" r="21"/><circle class="jn" cx="845" cy="52" r="15"/><text class="jnum" x="845" y="53">4</text><text class="jt" x="845" y="18">看情境</text>
+    <circle class="jr" cx="1090" cy="100" r="21"/><circle class="jn" cx="1090" cy="100" r="15"/><text class="jnum" x="1090" y="101">5</text><text class="jt" x="1090" y="144">選擇相處方式</text>
+  </svg>
+  <div class="jsteps">
+    <div class="js"><b>1</b><span>看性格</span></div>
+    <div class="js"><b>2</b><span>看行動</span></div>
+    <div class="js"><b>3</b><span>看<span class="nb">需求</span></span></div>
+    <div class="js"><b>4</b><span>看情境</span></div>
+    <div class="js"><b>5</b><span>選擇相處<span class="nb">方式</span></span></div>
+  </div>
 
   <div class="plan">
     <div class="lessons">
@@ -625,7 +708,6 @@ footer p{margin-top:12px; line-height:1.95}
       <li>面對催促、期限與<span class="nb">壓力</span>時的<span class="nb">不同</span>反應</li>
       <li>如何找到更適合彼此的合作<span class="nb">方式</span></li>
       </ul>
-      <img class="lsimg" src="img/l1.jpg" alt="第一堂課程資料" loading="lazy">
     </details>
     <details class="ls">
       <summary><b class="i">02</b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i>你到底是哪種人？</span></summary>
@@ -636,7 +718,6 @@ footer p{margin-top:12px; line-height:1.95}
       <li>12<span class="nb">星座</span>最在意的事與價值排序</li>
       <li><span class="nb">看懂</span><span class="nb">自己</span>的優勢、<span class="nb">習慣</span>與盲點</li>
       </ul>
-      <img class="lsimg" src="img/l2.jpg" alt="第二堂課程資料" loading="lazy">
     </details>
     <details class="ls">
       <summary><b class="i">03</b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><span class="nb">不是</span>難相處，只是我們不<span class="nb">一樣</span></span></summary>
@@ -648,7 +729,6 @@ footer p{margin-top:12px; line-height:1.95}
       <li><span class="nb">為什麼</span><span class="nb">有人</span>熱情、<span class="nb">有人</span>慢熟</li>
       <li>如何用對方需要的<span class="nb">方式</span>建立關係</li>
       </ul>
-      <img class="lsimg" src="img/l3.jpg" alt="第三堂課程資料" loading="lazy">
     </details>
     <details class="ls">
       <summary><b class="i">04</b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><span class="nb">為什麼</span>這句話他聽不進去？</span></summary>
@@ -660,7 +740,6 @@ footer p{margin-top:12px; line-height:1.95}
       <li><span class="nb">壓力</span>下最常出現的情緒反應</li>
       <li>如何把<span class="nb">同一句</span>話說成對方<span class="nb">聽得進去</span>的<span class="nb">方式</span></li>
       </ul>
-      <img class="lsimg" src="img/l4.jpg" alt="第四堂課程資料" loading="lazy">
     </details>
     <details class="ls">
       <summary><b class="i">05</b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i>他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</span></summary>
@@ -672,7 +751,6 @@ footer p{margin-top:12px; line-height:1.95}
       <li>如何從<span class="nb">抱怨</span>、生氣與選擇<span class="nb">看懂</span><span class="nb">一個人</span></li>
       <li>將12<span class="nb">星座</span>運用在職場、人際與關係中</li>
       </ul>
-      <img class="lsimg" src="img/l5.jpg" alt="第五堂課程資料" loading="lazy">
     </details>
     </div>
 
@@ -721,6 +799,7 @@ footer p{margin-top:12px; line-height:1.95}
 
 <!-- ═══ 15 收口 ═══ -->
 <section style="padding-top:12px" class="band-fin"><div class="wrap">
+  <div class="finmark"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><path d="M66 30.6 A30 30 0 1 0 66 89.4 A36 36 0 0 1 66 30.6 Z"/><ellipse cx="60" cy="60" rx="56" ry="15" transform="rotate(-20 60 60)"/><circle class="f" cx="103.7" cy="36.4" r="3.2"/></svg></div>
   <div class="final">
     <h2><span class="nb">看懂</span><span class="nb">一個人</span>，比說服他容易</h2>
     <p><span class="i">5</span> 堂課，<span class="i">100</span> 個<span class="nb">名額</span>。
