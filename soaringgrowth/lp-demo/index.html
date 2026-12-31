@@ -173,14 +173,15 @@ p + p{margin-top:13px}
 @media(max-width:620px){ .who-card{flex-direction:column} .who-card .ph{width:132px} }
 
 /* ── 14 FAQ ── */
-details{border-bottom:1px solid #e2e8f0}
-summary{cursor:pointer; list-style:none; padding:16px 30px 16px 0; position:relative;
-  font-weight:700; font-size:18px; color:#0f286e}
+#faq details{border-bottom:1px solid #e2e8f0}
+summary{cursor:pointer; list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋"; position:absolute; right:4px; top:16px; color:#f97415;
+#faq summary{padding:18px 30px 18px 0; position:relative;
+  font-weight:700; font-size:18px; color:#0f286e}
+#faq summary::after{content:"＋"; position:absolute; right:4px; top:18px; color:#f97415;
   font-weight:700}
-details[open] summary::after{content:"－"}
-details p{padding:0 0 18px; color:#475569; font-size:17px}
+#faq details[open] summary::after{content:"－"}
+#faq details p{padding:0 0 20px; color:#475569; font-size:17px}
 
 /* ── 15 收口 ── */
 .final{text-align:center; padding-bottom:14px}
@@ -199,15 +200,27 @@ footer p{margin-top:12px; line-height:1.95}
 /* ── 方案與價格 ── */
 .plan{margin-top:28px; display:grid; grid-template-columns:1fr 340px; gap:18px;
   align-items:start}
-@media(max-width:760px){ .plan{grid-template-columns:1fr} }
+@media(max-width:760px){ .plan{grid-template-columns:1fr} .price{position:static} }
 .lessons{background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:18px 18px;
   box-shadow:0 2px 14px rgba(15,23,41,.05)}
-.ls{display:flex; gap:12px; padding:11px 0; border-bottom:1px dashed #e2e8f0; font-size:17px}
+.ls{border-bottom:1px dashed #e2e8f0}
 .ls:last-child{border-bottom:0}
-.ls > b{flex:none; width:34px; height:34px; border-radius:9px; background:#003d90;
+.ls summary{display:flex; gap:13px; align-items:center; padding:15px 0; font-size:17px;
+  font-weight:500}
+.ls summary::after{content:"＋"; margin-left:auto; color:#f97415; font-weight:700;
+  flex:none; font-size:18px}
+.ls[open] summary::after{content:"－"}
+.ls summary:hover{color:#003d90}
+.ls .theme{margin:0 0 9px 47px; font-size:15px; font-weight:700; color:#003d90}
+.ls ul{margin:0 0 18px 47px; padding-left:19px}
+.ls li{font-size:16px; line-height:1.95; color:#475569}
+.ls li::marker{color:#f97415}
+@media(max-width:620px){ .ls .theme, .ls ul{margin-left:0} .ls ul{padding-left:20px} }
+.ls summary > b{flex:none; width:34px; height:34px; border-radius:9px; background:#003d90;
   color:#fff; display:grid; place-items:center; font-size:14px; font-weight:700}
 .ls i{display:block; font-style:normal; font-size:14px; color:#475569; font-weight:700}
-.price{background:#fff; border:2px solid #f97415; border-radius:16px; padding:20px 18px;
+.price{position:sticky; top:84px; align-self:start;
+  background:#fff; border:2px solid #f97415; border-radius:16px; padding:20px 18px;
   box-shadow:0 6px 22px rgba(249,116,21,.16)}
 .pline{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
 .pline .was{font-size:15px; color:#475569; text-decoration:line-through}
@@ -273,19 +286,19 @@ footer p{margin-top:12px; line-height:1.95}
 </div></div>
 
 <!-- ═══ 2 社會證明條 ═══ -->
-<div class="proof">已有 <b class="i">18</b> 人<span class="nb">報名</span>・共 <b class="i">100</b> 席</div>
+<div class="proof"><b class="i">100</b> 人已<span class="nb">報名</span></div>
 
 <!-- ═══ 3 HERO：痛點問句當 H1，不是課名當 H1 ═══ -->
 <header class="hero" id="top"><div class="wrap">
-  <span class="badge">ZOOM 線上課・<span class="i">5</span> 堂</span>
-  <h1><span class="nb">為什麼</span>跟某些人共事，特別累？</h1>
-  <p class="lead"><span class="nb">不是</span>你不夠努力，也<span class="nb">不是</span>他故意刁難。<br>
-    是你們要的<span class="nb">東西</span>不<span class="nb">一樣</span>，而<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
+  <span class="badge"><span class="i">12</span><span class="nb">星座</span>識人課・線上直播</span>
+  <h1>學會<span class="nb">看懂</span><span class="nb">一個人</span>，<br><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></h1>
+  <p class="lead"><span class="i">5</span> 堂課，從<span class="nb">工作</span><span class="nb">節奏</span>、<span class="nb">信任方式</span>到<span class="nb">情緒地雷</span>，<span class="nb">一次</span><span class="nb">看懂</span>。<br>
+    <span class="nb">不是</span>你不夠努力，是<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
 
   <div class="wins">
-    <div class="win"><span class="ck">✓</span><div><span class="nb">看懂</span> <b class="i">12</b> 種<span class="nb">工作</span><span class="nb">節奏</span>：誰需要目標、誰需要空間、誰需要<span class="nb">安全感</span></div></div>
-    <div class="win"><span class="ck">✓</span><div>找出你最容易踩到的<span class="nb">溝通</span>地雷，跟他<span class="nb">壓力</span>下的真實反應</div></div>
-    <div class="win"><span class="ck">✓</span><div>從<span class="nb">抱怨</span>、生氣跟選擇，<span class="nb">看懂</span><span class="nb">一個人</span><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></div></div>
+    <div class="win"><span class="ck">✓</span><div><span class="nb">看得出</span>誰需要目標、誰需要空間、誰需要<span class="nb">安全感</span></div></div>
+    <div class="win"><span class="ck">✓</span><div>把<span class="nb">同一句</span>話，說成對方<span class="nb">聽得進去</span>的<span class="nb">樣子</span></div></div>
+    <div class="win"><span class="ck">✓</span><div>從<span class="nb">抱怨</span>、生氣跟選擇，看出他<span class="nb">真正</span>在意<span class="nb">的是</span><span class="nb">什麼</span></div></div>
   </div>
 
   <div class="facts">
@@ -323,7 +336,7 @@ footer p{margin-top:12px; line-height:1.95}
 
 <!-- ═══ 6 重點一・識人：問句開頭，給結構不給結論 ═══ -->
 <section id="how" class="band-l"><div class="wrap">
-  <div class="kick">這場會拆的四件事</div>
+  <div class="kick">這堂課會拆的四件事</div>
   <div class="four-pt">
     <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任<span class="nb">開關</span></span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
   </div>
@@ -342,14 +355,20 @@ footer p{margin-top:12px; line-height:1.95}
 
 <!-- ═══ 7 重點二・溝通 ═══ -->
   <div class="key">
-    <div class="no">重點二・<span class="nb">溝通</span></div>
+    <div class="no">重點二・信任</div>
+    <div class="q"><span class="nb">為什麼</span><span class="nb">有人</span>熱情，<span class="nb">有人</span>慢熟？</div>
+    <p>每個人建立關係的速度不<span class="nb">一樣</span>，信任被打開的<span class="nb">方式</span>也不<span class="nb">一樣</span>。你<span class="nb">覺得</span>他冷淡，他<span class="nb">可能</span>只是還沒到<span class="nb">那一步</span>；你<span class="nb">以為</span>在拉近距離，對他卻是越過了界線。</p>
+  </div>
+
+  <div class="key">
+    <div class="no">重點三・<span class="nb">溝通</span></div>
     <div class="q"><span class="nb">為什麼</span>這句話他聽不進去？</div>
     <p><span class="nb">同一句</span>話，<span class="i">12</span> 種<span class="nb">接收</span><span class="nb">方式</span>。<span class="nb">問題</span><span class="nb">常常</span><span class="nb">不在</span>你講的<span class="nb">內容</span>，在你用<span class="nb">的是</span><span class="nb">自己</span><span class="nb">習慣</span>的<span class="nb">說法</span>，<span class="nb">不是</span>他<span class="nb">聽得進去</span>的<span class="nb">說法</span>。先換<span class="nb">頻道</span>，再談<span class="nb">內容</span>。</p>
   </div>
 
 <!-- ═══ 8 重點三・需求：六張編號卡 ═══ -->
   <div class="key">
-    <div class="no">重點三・<span class="nb">需求</span></div>
+    <div class="no">重點四・<span class="nb">需求</span></div>
     <div class="q">他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</div>
     <p><span class="nb">行為</span>只是<span class="nb">表面</span>。從他的<span class="nb">抱怨</span>、生氣跟選擇裡，<span class="nb">看得出</span>他<span class="nb">真正</span>在要的<span class="nb">那一樣</span>。</p>
     <div class="needs">
@@ -422,11 +441,60 @@ footer p{margin-top:12px; line-height:1.95}
 
   <div class="plan">
     <div class="lessons">
-      <div class="ls"><b><span class="i">01</span></b><span><i><span class="i">2</span>/<span class="i">14</span>（日）</i><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難</span></div>
-      <div class="ls"><b><span class="i">02</span></b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i>你到底是哪種人</span></div>
-      <div class="ls"><b><span class="i">03</span></b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><span class="nb">不是</span>難相處，只是不<span class="nb">一樣</span></span></div>
-      <div class="ls"><b><span class="i">04</span></b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><span class="nb">為什麼</span>這句話他聽不進去</span></div>
-      <div class="ls"><b><span class="i">05</span></b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i>他<span class="nb">真正</span>想要的到底是<span class="nb">什麼</span></span></div>
+    <details class="ls">
+      <summary><b class="i">01</b><span><i><span class="i">2</span>/<span class="i">14</span>（日）</i><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</span></summary>
+      <div class="theme">主題：12<span class="nb">星座</span>職場合作攻略</div>
+      <ul>
+      <li>12<span class="nb">星座</span><span class="nb">不同</span>的<span class="nb">工作</span><span class="nb">節奏</span></li>
+      <li>誰需要目標、誰需要空間、誰需要<span class="nb">安全感</span></li>
+      <li><span class="nb">不同</span><span class="nb">星座</span>的合作<span class="nb">方式</span>與<span class="nb">做事</span><span class="nb">習慣</span></li>
+      <li>面對催促、期限與<span class="nb">壓力</span>時的<span class="nb">不同</span>反應</li>
+      <li>如何找到更適合彼此的合作<span class="nb">方式</span></li>
+      </ul>
+    </details>
+    <details class="ls">
+      <summary><b class="i">02</b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i>你到底是哪種人？</span></summary>
+      <div class="theme">主題：12<span class="nb">星座</span>核心性格與<span class="nb">行為</span>模式</div>
+      <ul>
+      <li>12<span class="nb">星座</span><span class="nb">不是</span><span class="nb">標籤</span>，而是<span class="nb">不同</span>的人生驅動力</li>
+      <li>火、土、風、水四元素的核心差異</li>
+      <li>12<span class="nb">星座</span>最在意的事與價值排序</li>
+      <li><span class="nb">看懂</span><span class="nb">自己</span>的優勢、<span class="nb">習慣</span>與盲點</li>
+      </ul>
+    </details>
+    <details class="ls">
+      <summary><b class="i">03</b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><span class="nb">不是</span>難相處，只是我們不<span class="nb">一樣</span></span></summary>
+      <div class="theme">主題：12<span class="nb">星座</span>人際關係與信任模式</div>
+      <ul>
+      <li>12<span class="nb">星座</span>建立關係的速度</li>
+      <li>每個人<span class="nb">不同</span>的<span class="nb">信任方式</span></li>
+      <li>人際距離感與界線<span class="nb">需求</span></li>
+      <li><span class="nb">為什麼</span><span class="nb">有人</span>熱情、<span class="nb">有人</span>慢熟</li>
+      <li>如何用對方需要的<span class="nb">方式</span>建立關係</li>
+      </ul>
+    </details>
+    <details class="ls">
+      <summary><b class="i">04</b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><span class="nb">為什麼</span>這句話他聽不進去？</span></summary>
+      <div class="theme">主題：12<span class="nb">星座</span><span class="nb">溝通</span>模式與<span class="nb">情緒地雷</span></div>
+      <ul>
+      <li>12<span class="nb">星座</span><span class="nb">接收</span>訊息的<span class="nb">方式</span></li>
+      <li><span class="nb">同一句</span>話，<span class="nb">為什麼</span>每個人的<span class="nb">感受</span><span class="nb">不同</span></li>
+      <li>12<span class="nb">星座</span>最容易踩到的<span class="nb">溝通</span>地雷</li>
+      <li><span class="nb">壓力</span>下最常出現的情緒反應</li>
+      <li>如何把<span class="nb">同一句</span>話說成對方<span class="nb">聽得進去</span>的<span class="nb">方式</span></li>
+      </ul>
+    </details>
+    <details class="ls">
+      <summary><b class="i">05</b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i>他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</span></summary>
+      <div class="theme">主題：12<span class="nb">星座</span>的人生<span class="nb">需求</span>與識人應用</div>
+      <ul>
+      <li><span class="nb">行為</span>背後<span class="nb">真正</span>的<span class="nb">需求</span></li>
+      <li><span class="nb">安全感</span>、成就、自由、關係、認同與<span class="nb">自我實現</span></li>
+      <li>從<span class="nb">行為</span>觀察<span class="nb">一個人</span>的核心<span class="nb">需求</span></li>
+      <li>如何從<span class="nb">抱怨</span>、生氣與選擇<span class="nb">看懂</span><span class="nb">一個人</span></li>
+      <li>將12<span class="nb">星座</span>運用在職場、人際與關係中</li>
+      </ul>
+    </details>
     </div>
 
     <div class="price">
