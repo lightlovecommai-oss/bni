@@ -209,15 +209,8 @@ p + p{margin-top:13px}
    符號一律要跟著 &#xFE0E;（文字變體選擇器）出檔，否則 Chrome／Safari
    會改用彩色 emoji 字體，整排變成糖果貼紙，顏色也吃不進 CSS。 */
 .hgrid{display:grid; grid-template-columns:1fr 372px; gap:30px; align-items:center}
-.zring{width:300px; height:300px; font-family:"Noto Sans Symbols 2",sans-serif}
-.zrow{display:none}
 @media(max-width:900px){
   .hgrid{grid-template-columns:1fr; gap:0}
-  .zring{display:none}
-  .zrow{display:flex; justify-content:space-between; margin:24px 0 0;
-    padding:14px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px}
-  .zrow > i{font-style:normal; font-size:21px; line-height:1;
-    font-family:"Noto Sans Symbols 2","Noto Sans TC",sans-serif}
 }
 .zs{display:flex; justify-content:center; gap:10px; margin-top:13px;
   padding-top:12px; border-top:1px solid rgba(255,255,255,.28)}
@@ -445,7 +438,7 @@ footer p{margin-top:12px; line-height:1.95}
 </div></div>
 
 <!-- ═══ 0 圖示庫：全部 24×24、只描邊、吃 currentColor ═══ -->
-<svg class="sprite" aria-hidden="true"><defs><g id="ic-target"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></g><g id="ic-clock"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.5 2.1"/></g><g id="ic-heart"><path d="M12 20.3S4.6 15.6 4.6 10.6A3.9 3.9 0 0 1 12 8.4a3.9 3.9 0 0 1 7.4 2.2c0 5-7.4 9.7-7.4 9.7z"/></g><g id="ic-people"><circle cx="9.2" cy="9" r="3"/><path d="M3.6 19c0-3 2.5-4.9 5.6-4.9s5.6 1.9 5.6 4.9"/><circle cx="17" cy="10" r="2.2"/><path d="M16.2 14.3c2.3.2 4.2 1.9 4.2 4.7"/></g><g id="ic-space"><path d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/></g><g id="ic-chat"><path d="M3.8 5.4h16.4v9.8h-9.6L6 18.9v-3.7H3.8z"/><path d="M8 10.3h8"/></g><g id="ic-eye"><path d="M2.4 12S6 6.4 12 6.4 21.6 12 21.6 12 18 17.6 12 17.6 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.5"/></g><g id="ic-arrow"><path d="M4 12h13M12.8 7.3 17.5 12l-4.7 4.7"/></g><g id="ic-bulb"><path d="M12 3.2a5.6 5.6 0 0 0-3.4 10v2.3h6.8v-2.3A5.6 5.6 0 0 0 12 3.2z"/><path d="M9.8 18.6h4.4M10.6 21h2.8"/></g><g id="ic-wave"><path d="M5.4 9.4a4.2 4.2 0 0 1 0 5.2M9 6.8a7.8 7.8 0 0 1 0 10.4M12.6 4.3a11.3 11.3 0 0 1 0 15.4"/></g><g id="ic-ban"><circle cx="12" cy="12" r="8.6"/><path d="M6 18 18 6"/></g><g id="ic-list"><path d="M4.2 7.2h3.2v3.2H4.2zM4.2 13.8h3.2V17H4.2zM10.6 8.8h9.2M10.6 15.4h9.2"/></g><g id="ic-shield"><path d="M12 3.2 19.2 6v5.2c0 4.3-3 7.9-7.2 9.4-4.2-1.5-7.2-5.1-7.2-9.4V6z"/></g><g id="ic-star"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/></g><g id="ic-plane"><path d="M21 3.2 3.6 10.9l6.9 2.6 2.6 6.9z"/><path d="m10.5 13.5 10.5-10.3"/></g><g id="ic-link"><circle cx="9.3" cy="12" r="4.4"/><circle cx="14.7" cy="12" r="4.4"/></g><g id="ic-check"><circle cx="12" cy="12" r="8.6"/><path d="m8.1 12.2 2.7 2.7 5.1-5.5"/></g><g id="ic-peak"><path d="M2.6 19.2 9.2 9.4l3.8 4.9 3.2-4.3 6.2 9.2z"/></g><g id="ic-handup"><path d="M7.5 20h7.1c1.4 0 2.3-.8 2.7-2l1.6-4.6c.3-1-.2-1.8-1.2-1.8h-4.3l.8-3.6c.2-1.1-.4-2-1.4-2-.6 0-1 .3-1.3.9L8.3 12"/><path d="M4.4 11.6h3.1V20H4.4z"/></g></defs></svg>
+<svg class="sprite" aria-hidden="true"><defs><g id="ic-target"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></g><g id="ic-people"><circle cx="9.2" cy="9" r="3"/><path d="M3.6 19c0-3 2.5-4.9 5.6-4.9s5.6 1.9 5.6 4.9"/><circle cx="17" cy="10" r="2.2"/><path d="M16.2 14.3c2.3.2 4.2 1.9 4.2 4.7"/></g><g id="ic-shield"><path d="M12 3.2 19.2 6v5.2c0 4.3-3 7.9-7.2 9.4-4.2-1.5-7.2-5.1-7.2-9.4V6z"/></g><g id="ic-star"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/></g><g id="ic-plane"><path d="M21 3.2 3.6 10.9l6.9 2.6 2.6 6.9z"/><path d="m10.5 13.5 10.5-10.3"/></g><g id="ic-link"><circle cx="9.3" cy="12" r="4.4"/><circle cx="14.7" cy="12" r="4.4"/></g><g id="ic-check"><circle cx="12" cy="12" r="8.6"/><path d="m8.1 12.2 2.7 2.7 5.1-5.5"/></g><g id="ic-peak"><path d="M2.6 19.2 9.2 9.4l3.8 4.9 3.2-4.3 6.2 9.2z"/></g><g id="ic-handup"><path d="M7.5 20h7.1c1.4 0 2.3-.8 2.7-2l1.6-4.6c.3-1-.2-1.8-1.2-1.8h-4.3l.8-3.6c.2-1.1-.4-2-1.4-2-.6 0-1 .3-1.3.9L8.3 12"/><path d="M4.4 11.6h3.1V20H4.4z"/></g></defs></svg>
 
 <!-- ═══ 1 頂部導覽：logo ＋ 錨點 ＋ 常駐 CTA ═══ -->
 <div class="topbar"><div class="in">
@@ -489,7 +482,6 @@ footer p{margin-top:12px; line-height:1.95}
   </div>
   <img class="hart" src="img/hero.jpg" alt="12 星座識人課程主視覺" loading="lazy">
   </div>
-  <div class="zrow" hidden><i style="color:#f97415">♈︎</i> <i style="color:#003d90">♉︎</i> <i style="color:#193fa9">♊︎</i> <i style="color:#0f286e">♋︎</i> <i style="color:#f97415">♌︎</i> <i style="color:#003d90">♍︎</i> <i style="color:#193fa9">♎︎</i> <i style="color:#0f286e">♏︎</i> <i style="color:#f97415">♐︎</i> <i style="color:#003d90">♑︎</i> <i style="color:#193fa9">♒︎</i> <i style="color:#0f286e">♓︎</i></div>
 </div></header>
 
 <!-- ═══ 4 共鳴三條：先讓他認出自己 ═══ -->
