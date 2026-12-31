@@ -130,7 +130,7 @@ p + p{margin-top:13px}
 /* ── 12 星座符號 ──────────────────────────────────────────────
    符號一律要跟著 &#xFE0E;（文字變體選擇器）出檔，否則 Chrome／Safari
    會改用彩色 emoji 字體，整排變成糖果貼紙，顏色也吃不進 CSS。 */
-.hgrid{display:grid; grid-template-columns:1fr 276px; gap:30px; align-items:center}
+.hgrid{display:grid; grid-template-columns:1fr 372px; gap:32px; align-items:center}
 .zring{width:276px; height:276px; font-family:"Noto Sans Symbols 2",sans-serif}
 .zrow{display:none}
 @media(max-width:900px){
@@ -184,6 +184,24 @@ p + p{margin-top:13px}
 .rwb .tag2{background:#f97415}
 .rw .l{margin:0; font-size:19px; font-weight:700; color:#0f286e; line-height:1.7}
 .rw .n{margin:7px 0 0; font-size:15px; color:#475569; line-height:1.75}
+/* 朱易明老師自己的插畫與圖表（取自騰飛官網該堂課頁） */
+.hart{width:100%; height:auto; border-radius:16px; display:block}
+@media(max-width:900px){ .hart{margin-top:24px; max-width:560px} }
+
+.moms{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+  margin-top:28px; text-align:left}
+.mom{background:#fff; border-radius:14px; padding:0 0 20px;
+  box-shadow:0 6px 20px rgba(0,0,0,.2); overflow:hidden}
+.mom > img{width:100%; height:auto; display:block}
+.mom > .q2{margin:16px 20px 0; font-size:19px; font-weight:700;
+  color:#0f286e; line-height:1.65}
+.mom > .n2{margin:7px 20px 0; font-size:15px; color:#475569; line-height:1.7}
+@media(max-width:700px){ .moms{grid-template-columns:1fr} }
+
+.flowimg{display:block; width:100%; max-width:470px; height:auto;
+  margin:20px auto 4px; border:1px solid #e2e8f0; border-radius:12px}
+.framimg{display:block; width:100%; max-width:410px; height:auto;
+  margin:22px auto 4px; border:1px solid #e2e8f0; border-radius:12px}
 .four-pt{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px}
 .four-pt > span{background:#003d90; color:#fff; border-radius:8px;
   padding:8px 14px; font-size:15px; font-weight:700}
@@ -394,37 +412,26 @@ footer p{margin-top:12px; line-height:1.95}
 
   <div class="cta-row"><a class="btn lg" href="#join">看方案與<span class="nb">報名</span></a></div>
   </div>
-  <svg class="zring" viewBox="0 0 276 276" aria-hidden="true">
-    <circle cx="138" cy="138" r="108" fill="none" stroke="#d7e3f5" stroke-width="1"/>
-    <circle cx="138" cy="138" r="74" fill="none" stroke="#e8eff9" stroke-width="1"/>
-    <text x="138.0" y="30.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♈︎</text>
-    <text x="192.0" y="44.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♉︎</text>
-    <text x="231.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♊︎</text>
-    <text x="246.0" y="138.0" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♋︎</text>
-    <text x="231.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♌︎</text>
-    <text x="192.0" y="231.5" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♍︎</text>
-    <text x="138.0" y="246.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♎︎</text>
-    <text x="84.0" y="231.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♏︎</text>
-    <text x="44.5" y="192.0" fill="#f97415" text-anchor="middle" dominant-baseline="central" font-size="30">♐︎</text>
-    <text x="30.0" y="138.0" fill="#003d90" text-anchor="middle" dominant-baseline="central" font-size="30">♑︎</text>
-    <text x="44.5" y="84.0" fill="#193fa9" text-anchor="middle" dominant-baseline="central" font-size="30">♒︎</text>
-    <text x="84.0" y="44.5" fill="#0f286e" text-anchor="middle" dominant-baseline="central" font-size="30">♓︎</text>
-    <text x="138" y="127" text-anchor="middle" fill="#003d90" font-size="30" font-weight="900" font-family="Inter,sans-serif" letter-spacing="0">12</text>
-    <text x="138" y="155" text-anchor="middle" fill="#475569" font-size="14" font-weight="700" letter-spacing="3" font-family="Noto Sans TC,sans-serif">種人</text>
-  </svg>
+  <img class="hart" src="img/hero.jpg" width="980" height="720"
+    alt="12星座識人課主視覺" fetchpriority="high">
   </div>
-  <div class="zrow"><i style="color:#f97415">♈︎</i> <i style="color:#003d90">♉︎</i> <i style="color:#193fa9">♊︎</i> <i style="color:#0f286e">♋︎</i> <i style="color:#f97415">♌︎</i> <i style="color:#003d90">♍︎</i> <i style="color:#193fa9">♎︎</i> <i style="color:#0f286e">♏︎</i> <i style="color:#f97415">♐︎</i> <i style="color:#003d90">♑︎</i> <i style="color:#193fa9">♒︎</i> <i style="color:#0f286e">♓︎</i></div>
 </div></header>
 
 <!-- ═══ 4 共鳴三條：先讓他認出自己 ═══ -->
 <section class="band-d"><div class="wrap">
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
-  <div class="pains">
-    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg><p>交代得很清楚，他<span class="nb">還是</span>做成另<span class="nb">一個</span><span class="nb">樣子</span>。</p></div>
-    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-clock"/></svg><p>同<span class="nb">一件事</span>，<span class="nb">有人</span>要你催才會動，<span class="nb">有人</span>你一催就炸。</p></div>
-    <div class="pain"><svg class="ic pic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"/></svg><p>明明是好意，講出口卻<span class="nb">變成</span>他<span class="nb">眼中</span>的<span class="nb">壓力</span>。</p></div>
+  <div class="moms">
+    <div class="mom"><img src="img/m1.jpg" width="560" height="300" alt="" loading="lazy">
+      <p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p></div>
+    <div class="mom"><img src="img/m2.jpg" width="560" height="300" alt="" loading="lazy">
+      <p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p></div>
+    <div class="mom"><img src="img/m3.jpg" width="560" height="300" alt="" loading="lazy">
+      <p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p></div>
+    <div class="mom"><img src="img/m4.jpg" width="560" height="300" alt="" loading="lazy">
+      <p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p></div>
   </div>
+  <p class="aft">差異，值得被看見。</p>
 </div></section>
 
 <!-- ═══ 5 情境劇場：把痛點演出來，不要只用形容的 ═══ -->
@@ -446,6 +453,9 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="four-pt">
     <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任<span class="nb">開關</span></span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
   </div>
+
+  <img class="framimg" src="img/diff.jpg" width="880" height="1320"
+    alt="問題可能不是誰不好，而是彼此不同" loading="lazy">
 
   <div class="key">
     <div class="no">重點一・識人</div>
@@ -592,13 +602,8 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">方案</div>
   <h2>你會拿到<span class="nb">什麼</span></h2>
   <p class="flead"><span class="nb">五堂</span>上完，你帶走的<span class="nb">不是</span>一張 <span class="i">12</span> 組特質表，是一套<span class="nb">用得上</span>的流程：</p>
-  <div class="flow">
-    <div class="fs"><b class="i">01</b><span>看性格</span></div>
-    <div class="fs"><b class="i">02</b><span>看行動</span></div>
-    <div class="fs"><b class="i">03</b><span>看<span class="nb">需求</span></span></div>
-    <div class="fs"><b class="i">04</b><span>看情境</span></div>
-    <div class="fs"><b class="i">05</b><span>選擇相處<span class="nb">方式</span></span></div>
-  </div>
+  <img class="flowimg" src="img/flow2.jpg" width="860" height="776"
+    alt="識人流程：看性格、看行動、看需求、看情境、選擇相處方式" loading="lazy">
 
   <div class="plan">
     <div class="lessons">
