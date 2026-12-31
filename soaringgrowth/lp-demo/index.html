@@ -400,6 +400,11 @@ footer p{margin-top:12px; line-height:1.95}
   flex:none; font-size:18px}
 .ls[open] summary::after{content:"－"}
 .ls summary:hover{color:#003d90}
+/* 🔴 主題在上、問句在下（2026-12-31 老師定）。原本相反：問句當標題，12 星座的主題藏在收合裡要點開才看得到。老師：「主打是 12 星座課，大家會為了 12 星座而來；解決客戶的問題是第 2 個層次。」主題全部是朱易明官方的「主題」行，一字沒改。 */
+.ls summary strong{display:block; font-size:18px; font-weight:800; color:#003d90;
+  line-height:1.45}
+.ls summary em{display:block; font-style:normal; font-size:15px; font-weight:500;
+  color:#475569; margin-top:4px; line-height:1.5}
 .ls .theme{margin:0 0 9px 47px; font-size:15px; font-weight:700; color:#003d90}
 .ls ul{margin:0 0 18px 47px; padding-left:19px}
 .ls li{font-size:16px; line-height:1.95; color:#475569}
@@ -758,8 +763,7 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="plan">
     <div class="lessons">
     <details class="ls">
-      <summary><b class="i">01</b><span><i><span class="i">2</span>/<span class="i">14</span>（日）</i><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</span></summary>
-      <div class="theme">主題：12<span class="nb">星座</span>職場合作攻略</div>
+      <summary><b class="i">01</b><span><i><span class="i">2</span>/<span class="i">14</span>（日）</i><strong><span class="i">12</span> <span class="nb">星座</span><span class="nb">職場合作攻略</span></strong><em><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</em></span></summary>
       <ul>
       <li>12<span class="nb">星座</span><span class="nb">不同</span>的<span class="nb">工作</span><span class="nb">節奏</span></li>
       <li>誰需要目標、誰需要空間、誰需要<span class="nb">安全感</span></li>
@@ -771,8 +775,7 @@ footer p{margin-top:12px; line-height:1.95}
       <img class="lsimg" src="img/l1.jpg" alt="第一堂課程資料" loading="lazy">
     </details>
     <details class="ls">
-      <summary><b class="i">02</b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i>你到底是哪種人？</span></summary>
-      <div class="theme">主題：12<span class="nb">星座</span>核心性格與<span class="nb">行為</span>模式</div>
+      <summary><b class="i">02</b><span><i><span class="i">2</span>/<span class="i">20</span>（六）</i><strong><span class="i">12</span> <span class="nb">星座</span><span class="nb">核心性格</span><span class="nb">與<span class="nb">行為</span>模式</span></strong><em>你到底是哪種人？</em></span></summary>
       <ul>
       <li>12<span class="nb">星座</span><span class="nb">不是</span><span class="nb">標籤</span>，而是<span class="nb">不同</span>的人生驅動力</li>
       <li>火、土、風、水四元素的核心差異</li>
@@ -783,8 +786,7 @@ footer p{margin-top:12px; line-height:1.95}
       <img class="lsimg" src="img/l2.jpg" alt="第二堂課程資料" loading="lazy">
     </details>
     <details class="ls">
-      <summary><b class="i">03</b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><span class="nb">不是</span>難相處，只是我們不<span class="nb">一樣</span></span></summary>
-      <div class="theme">主題：12<span class="nb">星座</span>人際關係與信任模式</div>
+      <summary><b class="i">03</b><span><i><span class="i">2</span>/<span class="i">21</span>（日）</i><strong><span class="i">12</span> <span class="nb">星座</span><span class="nb">人際關係</span><span class="nb">與信任模式</span></strong><em><span class="nb">不是</span>難相處，只是我們不<span class="nb">一樣</span></em></span></summary>
       <ul>
       <li>12<span class="nb">星座</span>建立關係的速度</li>
       <li>每個人<span class="nb">不同</span>的<span class="nb">信任方式</span></li>
@@ -796,8 +798,7 @@ footer p{margin-top:12px; line-height:1.95}
       <img class="lsimg" src="img/l3.jpg" alt="第三堂課程資料" loading="lazy">
     </details>
     <details class="ls">
-      <summary><b class="i">04</b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><span class="nb">為什麼</span>這句話他聽不進去？</span></summary>
-      <div class="theme">主題：12<span class="nb">星座</span><span class="nb">溝通</span>模式與<span class="nb">情緒地雷</span></div>
+      <summary><b class="i">04</b><span><i><span class="i">2</span>/<span class="i">27</span>（六）</i><strong><span class="i">12</span> <span class="nb">星座</span><span class="nb"><span class="nb">溝通</span>模式</span><span class="nb">與<span class="nb">情緒地雷</span></span></strong><em><span class="nb">為什麼</span>這句話他聽不進去？</em></span></summary>
       <ul>
       <li>12<span class="nb">星座</span><span class="nb">接收</span>訊息的<span class="nb">方式</span></li>
       <li><span class="nb">同一句</span>話，<span class="nb">為什麼</span>每個人的<span class="nb">感受</span><span class="nb">不同</span></li>
@@ -809,8 +810,7 @@ footer p{margin-top:12px; line-height:1.95}
       <img class="lsimg" src="img/l4.jpg" alt="第四堂課程資料" loading="lazy">
     </details>
     <details class="ls">
-      <summary><b class="i">05</b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i>他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</span></summary>
-      <div class="theme">主題：12<span class="nb">星座</span>的人生<span class="nb">需求</span>與識人應用</div>
+      <summary><b class="i">05</b><span><i><span class="i">2</span>/<span class="i">28</span>（日）</i><strong><span class="i">12</span> <span class="nb">星座</span>的<span class="nb">人生<span class="nb">需求</span></span><span class="nb">與識人應用</span></strong><em>他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</em></span></summary>
       <ul>
       <li><span class="nb">行為</span>背後<span class="nb">真正</span>的<span class="nb">需求</span></li>
       <li><span class="nb">安全感</span>、成就、自由、關係、認同與<span class="nb">自我實現</span></li>
