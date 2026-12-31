@@ -105,6 +105,28 @@ p + p{margin-top:13px}
 .facts > span{background:#fff; border:1px solid #e2e8f0; border-radius:999px;
   padding:7px 15px; font-size:15px; font-weight:700; color:#0f286e}
 .cta-row{margin-top:26px}
+.shift{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  margin-top:28px; text-align:left}
+.sh{background:#fff; border-radius:14px; padding:24px 22px;
+  box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.sh > .be{margin:0; color:#64748b; font-size:17px; line-height:1.85}
+.sh > .ar{display:block; color:#f97415; font-weight:800; font-size:21px; margin:9px 0 7px}
+.sh > .af{margin:0; color:#0f286e; font-size:18px; font-weight:700; line-height:1.85}
+.aft{margin-top:26px}
+@media(max-width:760px){ .shift{grid-template-columns:1fr} }
+.flead{margin:14px 0 0; color:#475569; font-size:17px}
+.flow{display:flex; gap:9px; margin:18px 0 4px; flex-wrap:wrap}
+.fs{flex:1 1 118px; background:#fff; border:1px solid #e2e8f0; border-radius:12px;
+  padding:15px 9px; text-align:center}
+.fs > b{display:block; color:#f97415; font-size:14px; font-weight:800; letter-spacing:.06em}
+.fs > span{display:block; margin-top:5px; color:#0f286e; font-weight:700; font-size:17px}
+@media(max-width:620px){
+  .flow{display:block; margin-top:16px}
+  .fs{display:flex; align-items:center; gap:13px; text-align:left;
+    margin-bottom:8px; padding:13px 16px}
+  .fs > b{display:inline-block; min-width:26px}
+  .fs > span{margin-top:0}
+}
 .four-pt{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px}
 .four-pt > span{background:#003d90; color:#fff; border-radius:8px;
   padding:8px 14px; font-size:15px; font-weight:700}
@@ -345,7 +367,7 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="key">
     <div class="no">重點一・識人</div>
     <div class="q"><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</div>
-    <p><span class="nb">不是</span>誰<span class="nb">比較</span>難搞，是<span class="nb">四種</span><span class="nb">不同</span>的<span class="nb">做事</span><span class="nb">節奏</span>。<span class="nb">看懂</span>對方<span class="nb">屬於</span><span class="nb">哪一種</span>，很多「他故意的」就會<span class="nb">變成</span>「他本來<span class="nb">就是</span><span class="nb">這樣</span>」。</p>
+    <p><span class="nb">不是</span>誰<span class="nb">比較</span>難搞，是<span class="nb">四種</span><span class="nb">不同</span>的<span class="nb">做事</span><span class="nb">節奏</span>。<span class="nb">有人</span>要有明確期限才有動力，<span class="nb">有人</span>一被催就產生<span class="nb">壓力</span>；<span class="nb">有人</span>喜歡先衝，<span class="nb">有人</span>要先確認細節跟風險。<span class="nb">看懂</span>對方<span class="nb">屬於</span><span class="nb">哪一種</span>，很多「他故意的」就會<span class="nb">變成</span>「他本來<span class="nb">就是</span><span class="nb">這樣</span>」。</p>
     <div class="four">
       <div class="el" style="background:#f97415"><b>火</b><span>先衝再說<br>要<span class="nb">的是</span><span class="nb">進度</span></span></div>
       <div class="el" style="background:#003d90"><b>土</b><span>先確認<br>要<span class="nb">的是</span><span class="nb">安全感</span></span></div>
@@ -357,21 +379,21 @@ footer p{margin-top:12px; line-height:1.95}
 <!-- ═══ 7 重點二・溝通 ═══ -->
   <div class="key">
     <div class="no">重點二・信任</div>
-    <div class="q"><span class="nb">為什麼</span><span class="nb">有人</span>熱情，<span class="nb">有人</span>慢熟？</div>
-    <p>每個人建立關係的速度不<span class="nb">一樣</span>，信任被打開的<span class="nb">方式</span>也不<span class="nb">一樣</span>。你<span class="nb">覺得</span>他冷淡，他<span class="nb">可能</span>只是還沒到<span class="nb">那一步</span>；你<span class="nb">以為</span>在拉近距離，對他卻是越過了界線。</p>
+    <div class="q">「我喜歡<span class="nb">這樣</span>被對待，<span class="nb">所以</span>我也<span class="nb">這樣</span>對<span class="nb">別人</span>」</div>
+    <p>很多人際<span class="nb">問題</span><span class="nb">都是</span>從這句話開始的。<span class="nb">有人</span>需要陪伴，<span class="nb">有人</span>需要空間；<span class="nb">有人</span>一見如故，<span class="nb">有人</span>要觀察很久才會信任。你<span class="nb">覺得</span>他冷淡，<span class="nb">可能</span>只是他的親近<span class="nb">方式</span>跟你不<span class="nb">一樣</span>。</p>
   </div>
 
   <div class="key">
     <div class="no">重點三・<span class="nb">溝通</span></div>
-    <div class="q"><span class="nb">為什麼</span>這句話他聽不進去？</div>
-    <p><span class="nb">同一句</span>話，<span class="i">12</span> 種<span class="nb">接收</span><span class="nb">方式</span>。<span class="nb">問題</span><span class="nb">常常</span><span class="nb">不在</span>你講的<span class="nb">內容</span>，在你用<span class="nb">的是</span><span class="nb">自己</span><span class="nb">習慣</span>的<span class="nb">說法</span>，<span class="nb">不是</span>他<span class="nb">聽得進去</span>的<span class="nb">說法</span>。先換<span class="nb">頻道</span>，再談<span class="nb">內容</span>。</p>
+    <div class="q"><span class="nb">不是</span>「我<span class="nb">有沒有</span>說清楚」，是「他<span class="nb">有沒有</span>聽進去」</div>
+    <p><span class="nb">有人</span>喜歡直接，<span class="nb">有人</span>要先聽原因；<span class="nb">有人</span>在意語氣，<span class="nb">有人</span>不喜歡被命令；<span class="nb">有人</span>需要選擇權，<span class="nb">有人</span>希望<span class="nb">自己</span>的<span class="nb">感受</span>先被接住。課堂上會做「<span class="nb">一句</span>話改寫」——<span class="nb">同一句</span>話，換成對方<span class="nb">聽得進去</span>的版本。</p>
   </div>
 
 <!-- ═══ 8 重點三・需求：六張編號卡 ═══ -->
   <div class="key">
     <div class="no">重點四・<span class="nb">需求</span></div>
     <div class="q">他<span class="nb">真正</span>想要的，到底是<span class="nb">什麼</span>？</div>
-    <p><span class="nb">行為</span>只是<span class="nb">表面</span>。從他的<span class="nb">抱怨</span>、生氣跟選擇裡，<span class="nb">看得出</span>他<span class="nb">真正</span>在要的<span class="nb">那一樣</span>。</p>
+    <p><span class="nb">行為</span>只是<span class="nb">表面</span>。<span class="nb">安全感</span>、成就、自由、關係、認同、<span class="nb">自我實現</span>——每個人追的不<span class="nb">一樣</span>。從他的<span class="nb">抱怨</span>、生氣跟選擇裡，就<span class="nb">看得出</span>是<span class="nb">哪一個</span>。</p>
     <div class="needs">
       <div class="need"><span class="n">01</span><b><span class="nb">安全感</span></b></div>
       <div class="need"><span class="n">02</span><b>成就</b></div>
@@ -381,6 +403,30 @@ footer p{margin-top:12px; line-height:1.95}
       <div class="need"><span class="n">06</span><b><span class="nb">自我實現</span></b></div>
     </div>
   </div>
+</div></section>
+
+<!-- ═══ 8.5 認知轉變：三組前後對照，全是朱易明課程說明裡的原句 ═══ -->
+<section class="band-dd"><div class="wrap">
+  <div class="kick"><span class="nb">五堂</span>上完</div>
+  <h2>你腦子裡會換一套問句</h2>
+  <div class="shift">
+    <div class="sh">
+      <p class="be">「他<span class="nb">就是</span>這種人。」</p>
+      <span class="ar">↓</span>
+      <p class="af">「原來他在意的<br>是<span class="nb">這件事</span>。」</p>
+    </div>
+    <div class="sh">
+      <p class="be">「他<span class="nb">為什麼</span><span class="nb">這麼</span>冷淡？」</p>
+      <span class="ar">↓</span>
+      <p class="af">「原來他的親近<span class="nb">方式</span><br>跟我<span class="nb">不同</span>。」</p>
+    </div>
+    <div class="sh">
+      <p class="be">「他是<span class="nb">什麼</span><span class="nb">星座</span>。」</p>
+      <span class="ar">↓</span>
+      <p class="af">「他<span class="nb">真正</span>需要的<br>是<span class="nb">什麼</span>。」</p>
+    </div>
+  </div>
+  <p class="aft">這堂課教的<span class="nb">不是</span>記住 <span class="i">12</span> 組特質，是換掉你問<span class="nb">問題</span>的<span class="nb">方式</span>。</p>
 </div></section>
 
 <!-- ═══ 9 中段 CTA ═══ -->
@@ -439,6 +485,14 @@ footer p{margin-top:12px; line-height:1.95}
 <section id="join" class="band-l"><div class="wrap">
   <div class="kick">方案</div>
   <h2>你會拿到<span class="nb">什麼</span></h2>
+  <p class="flead"><span class="nb">五堂</span>上完，你帶走的<span class="nb">不是</span>一張 <span class="i">12</span> 組特質表，是一套<span class="nb">用得上</span>的流程：</p>
+  <div class="flow">
+    <div class="fs"><b class="i">01</b><span>看性格</span></div>
+    <div class="fs"><b class="i">02</b><span>看行動</span></div>
+    <div class="fs"><b class="i">03</b><span>看<span class="nb">需求</span></span></div>
+    <div class="fs"><b class="i">04</b><span>看情境</span></div>
+    <div class="fs"><b class="i">05</b><span>選擇相處<span class="nb">方式</span></span></div>
+  </div>
 
   <div class="plan">
     <div class="lessons">
@@ -504,7 +558,8 @@ footer p{margin-top:12px; line-height:1.95}
       <ul class="inc">
         <li><span class="i">5</span> 堂 × <span class="i">90</span> 分鐘線上直播</li>
         <li>ZOOM 上課，手機電腦都<span class="nb">可以</span></li>
-        <li>課後可回看（待確認）</li>
+        <li>課後可回看重播</li>
+        <li>每堂都有實際職場案例練習</li>
       </ul>
       <a class="btn lg buy" href="#">立即<span class="nb">報名</span>・線上付款</a>
       <div class="trust">信用卡 ・ 轉帳 ・ 超商<br><span class="nb">名額</span> <span class="i">100</span> 人，額滿為止</div>
@@ -532,7 +587,10 @@ footer p{margin-top:12px; line-height:1.95}
   <details><summary><span class="nb">可以</span>先試聽嗎？</summary>
     <p><span class="nb">可以</span>。<span class="i">2027</span>/<span class="i">1</span>/<span class="i">10</span>（日）有<span class="nb">一場</span>免費<span class="nb">講座</span>，聽完再決定要<span class="nb">不要</span>上完整<span class="nb">課程</span>。</p></details>
   <details><summary>當天不能上課<span class="nb">怎麼</span>辦？</summary>
-    <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：<span class="nb">有沒有</span>回看、能看多久</p><p class="tip">影響很多人買不買，最好寫清楚。</p></div></p></details>
+    <p><span class="nb">可以</span>補看，課後有回放。
+      <div class="todo"><span class="tag">素材待補</span><p class="what">能看多久、<span class="nb">怎麼</span>領取連結</p><p class="tip">寫清楚天數，猶豫的人會少很多。</p></div></p></details>
+  <details><summary>只分 <span class="i">12</span> 種，會<span class="nb">不會</span>太粗糙？</summary>
+    <p>同樣是火象，牡羊、獅子、射手的行動<span class="nb">方式</span>也完全<span class="nb">不同</span>。<span class="nb">課程</span>從四元素看到 <span class="i">12</span> <span class="nb">星座</span>，再看到<span class="nb">行為</span>背後的<span class="nb">需求</span>——越往後越細。最後看<span class="nb">的是</span>這個人要<span class="nb">什麼</span>，<span class="nb">不是</span>他掛哪個名字。</p></details>
   <details><summary><span class="nb">報名</span>付款後<span class="nb">怎麼</span>拿到上課連結？</summary>
     <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：付款後的通知<span class="nb">方式</span>與時間</p><p class="tip">信箱？LINE？<span class="nb">什麼</span><span class="nb">時候</span>寄？</p></div></p></details>
 </div></section>
