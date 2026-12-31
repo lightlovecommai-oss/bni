@@ -30,12 +30,33 @@ body{background:#fff; color:#0f1729;
   -webkit-font-smoothing:antialiased}
 .i{font-family:"Inter","Noto Sans TC",sans-serif; font-weight:700; font-style:normal}
 .wrap{max-width:760px; margin:0 auto; padding:0 20px}
-section{padding:54px 0; scroll-margin-top:64px}
+section{padding:78px 0; scroll-margin-top:64px}
+@media(max-width:620px){ section{padding:56px 0} }
 
 h1{font-size:34px; line-height:1.45; font-weight:900; letter-spacing:-.01em}
-h2{font-size:24px; line-height:1.55; font-weight:900; color:#003d90}
+h2{font-size:31px; line-height:1.5; font-weight:900; color:#003d90; letter-spacing:-.01em}
+@media(max-width:620px){ h2{font-size:25px} }
 h3{font-size:17px; line-height:1.7; font-weight:700}
-.kick{font-size:13px; font-weight:700; color:#f97415; letter-spacing:.08em; margin-bottom:9px}
+.kick{font-size:13px; font-weight:700; color:#f97415; letter-spacing:.08em;
+  margin-bottom:11px}
+.kick::before{content:""; display:inline-block; width:24px; height:2px;
+  background:currentColor; vertical-align:middle; margin-right:10px;
+  position:relative; top:-3px}
+
+/* ══ 底色帶：整頁的節奏靠這個，不是靠卡片 ══
+   量過老師那頁（funnels.atpifit.com）的節奏：10,816px 裡換了 12 次底，深色帶出現 3 次、每次 560–880px，用來把長的淺色段落切開。騰飛自己的頁是 12,160px 一個底色到底——那就是它看起來像目錄的原因。 */
+.band-w{background:#fff}
+.band-l{background:#eef3fa}
+.band-d{background:#003d90}
+.band-dd{background:#0f286e;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size:15px 15px}
+.band-fin{background:#0f286e; padding-bottom:0}
+.band-d h2, .band-dd h2, .band-fin h2{color:#fff}
+.band-d .kick, .band-dd .kick, .band-fin .kick{color:#fdba74}
+.band-d p, .band-dd p, .band-fin p{color:#c7d7f2}
+.band-d, .band-dd{text-align:center}
+.band-d .pains, .band-dd .chat{text-align:left}
 .lead{font-size:17px; line-height:1.95; color:#475569; margin-top:14px}
 p + p{margin-top:13px}
 
@@ -87,28 +108,37 @@ p + p{margin-top:13px}
   padding:8px 14px; font-size:13px; font-weight:700}
 
 /* ── 4 共鳴三條 ── */
-.pains{margin-top:20px; display:grid; gap:12px}
-.pain{background:#f8fafc; border-left:4px solid #f97415; border-radius:0 12px 12px 0;
-  padding:16px 18px; font-size:16px; font-weight:500}
+.pains{margin-top:30px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:700px){ .pains{grid-template-columns:1fr} }
+/* ⚠️ .pain 是 flex，所以它裡面只能有「一個」子元素。出檔時 釘數量詞() 會自動把詞包成 <span class="nb">，若卡片直接裝文字，那些 span 會變成一個一個的 flex 項目、各自佔一欄——字就被打散了。文字一律包進 <p>。同一個坑已經踩過三次：.facts span、.el span、這裡。
+   🔴 規則：會自動包 span 的頁，display:flex/grid 不能下在「直接裝文字」的容器上，選擇器也一律用子代 `>`。 */
+.pain{background:#fff; border-radius:14px; padding:22px 20px;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+  display:flex; align-items:center; min-height:124px}
+.band-d .pain p{color:#0f1729; font-size:16px; font-weight:500; margin:0}
 
 /* ── 5 情境劇場 ── */
-.chat{margin-top:22px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px;
-  padding:22px 20px}
+.chat{margin-top:30px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  border-radius:16px; padding:26px 22px; backdrop-filter:blur(2px)}
 .chat .who{font-size:12px; color:#475569; font-weight:700; margin-bottom:5px}
 .bub{max-width:78%; padding:12px 16px; border-radius:14px; font-size:15px;
   line-height:1.8; margin-bottom:16px}
-.bub.me{background:#003d90; color:#fff; border-bottom-right-radius:4px; margin-left:auto}
-.bub.me .who{color:#b9cdf0; text-align:right}
-.bub.you{background:#fff; border:1px solid #e2e8f0; border-bottom-left-radius:4px}
-.read{text-align:right; font-size:12px; color:#475569; margin-top:-8px}
-.turnq{margin-top:20px; padding-top:18px; border-top:1px solid #e2e8f0;
-  font-size:17px; font-weight:700; color:#003d90}
+.bub.me{background:#193fa9; color:#fff; border-bottom-right-radius:4px; margin-left:auto}
+.bub.me .who{color:#c7d7f2; text-align:right}
+.band-dd .chat .who{color:#8fb0e4}
+.bub.you{background:#fff; border:1px solid #e2e8f0; border-bottom-left-radius:4px; color:#0f1729}
+.read{text-align:right; font-size:12px; color:#8fb0e4; margin-top:-8px}
+.turnq{margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,.16);
+  font-size:19px; font-weight:900; line-height:1.7}
+.band-dd .turnq, .band-dd .turnq p{color:#fff}
 
 /* ── 6–8 三個重點 ── */
-.key{background:#f8fafc; border-radius:18px; padding:28px 24px; margin-top:18px;
-  border:1px solid #e2e8f0}
+.key{background:#fff; border-radius:18px; padding:30px 26px; margin-top:20px;
+  border:1px solid #e2e8f0; box-shadow:0 2px 14px rgba(15,23,41,.05)}
+.key:first-of-type{margin-top:28px}
 .key .no{font-size:12px; font-weight:700; color:#f97415; letter-spacing:.06em}
-.key .q{font-size:20px; font-weight:900; color:#003d90; line-height:1.6; margin-top:7px}
+.key .q{font-size:23px; font-weight:900; color:#003d90; line-height:1.55; margin-top:8px}
+@media(max-width:620px){ .key .q{font-size:20px} }
 .key p{margin-top:12px; color:#475569; font-size:15px}
 .four{margin-top:20px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
 .el{border-radius:12px; padding:15px 12px; text-align:center; color:#fff}
@@ -122,7 +152,7 @@ p + p{margin-top:13px}
 @media(max-width:560px){ .needs{grid-template-columns:repeat(2,1fr)} }
 
 /* ── 12 適合誰 ── */
-.fits{margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.fits{margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:14px}
 .fit{background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:18px 18px;
   box-shadow:0 1px 4px rgba(15,23,41,.04)}
 .fit b{display:block; color:#003d90; font-size:16px; font-weight:900; margin-bottom:7px}
@@ -152,14 +182,14 @@ details[open] summary::after{content:"－"}
 details p{padding:0 0 18px; color:#475569; font-size:15px}
 
 /* ── 15 收口 ── */
-.final{background:#003d90; color:#fff; border-radius:20px; padding:36px 28px;
-  text-align:center; margin-top:26px}
-.final h2{color:#fff; font-size:22px}
-.final p{margin-top:12px; color:#c7d7f2; font-size:15px}
-.final .btn{margin-top:22px}
-.slogan{margin-top:18px; font-size:13px; color:#8fb0e4}
+.final{text-align:center; padding-bottom:14px}
+.final h2{color:#fff}
+.final p{margin-top:14px; color:#c7d7f2; font-size:16px}
+.final .btn{margin-top:26px}
+.slogan{margin-top:20px; font-size:13px; color:#8fb0e4}
 
-footer{background:#0f286e; color:#b9cdf0; padding:30px 0; margin-top:50px; font-size:13px}
+footer{background:#0f286e; color:#b9cdf0; padding:30px 0; font-size:13px;
+  border-top:1px solid rgba(255,255,255,.1)}
 footer b{color:#fff; display:block; font-size:15px; font-weight:900}
 footer s{text-decoration:none; font-size:9px; letter-spacing:.14em; display:block;
   margin-top:2px; color:#8fb0e4; font-weight:700}
@@ -169,7 +199,8 @@ footer p{margin-top:12px; line-height:1.95}
 .plan{margin-top:20px; display:grid; grid-template-columns:1fr 300px; gap:16px;
   align-items:start}
 @media(max-width:760px){ .plan{grid-template-columns:1fr} }
-.lessons{background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px 18px}
+.lessons{background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:18px 18px;
+  box-shadow:0 2px 14px rgba(15,23,41,.05)}
 .ls{display:flex; gap:12px; padding:11px 0; border-bottom:1px dashed #e2e8f0; font-size:15px}
 .ls:last-child{border-bottom:0}
 .ls > b{flex:none; width:30px; height:30px; border-radius:8px; background:#003d90;
@@ -269,21 +300,19 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="cta-row"><a class="btn lg" href="#join">看方案與<span class="nb">報名</span></a></div>
 </div></header>
 
-<div class="wrap">
-
 <!-- ═══ 4 共鳴三條：先讓他認出自己 ═══ -->
-<section>
+<section class="band-d"><div class="wrap">
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
   <div class="pains">
-    <div class="pain">交代得很清楚，他<span class="nb">還是</span>做成另<span class="nb">一個</span><span class="nb">樣子</span>。</div>
-    <div class="pain">同<span class="nb">一件事</span>，<span class="nb">有人</span>要你催才會動，<span class="nb">有人</span>你一催就炸。</div>
-    <div class="pain">明明是好意，講出口卻變成他眼中的壓力。</div>
+    <div class="pain"><p>交代得很清楚，他<span class="nb">還是</span>做成另<span class="nb">一個</span><span class="nb">樣子</span>。</p></div>
+    <div class="pain"><p>同<span class="nb">一件事</span>，<span class="nb">有人</span>要你催才會動，<span class="nb">有人</span>你一催就炸。</p></div>
+    <div class="pain"><p>明明是好意，講出口卻變成他眼中的壓力。</p></div>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 5 情境劇場：把痛點演出來，不要只用形容的 ═══ -->
-<section id="why">
+<section id="why" class="band-dd"><div class="wrap">
   <div class="kick">最常見的那一幕</div>
   <h2>「我再想想」<span class="nb">之後</span>，就<span class="nb">沒有</span>下文了</h2>
   <div class="chat">
@@ -293,10 +322,10 @@ footer p{margin-top:12px; line-height:1.95}
     <p class="turnq">你<span class="nb">以為</span>是他不<span class="nb">配合</span>——<br>
       <span class="nb">還是</span>你們根本<span class="nb">不是</span><span class="nb">同一種</span><span class="nb">接收</span><span class="nb">方式</span>？</p>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 6 重點一・識人：問句開頭，給結構不給結論 ═══ -->
-<section id="how">
+<section id="how" class="band-l"><div class="wrap">
   <div class="key">
     <div class="no">重點一・識人</div>
     <div class="q"><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</div>
@@ -330,29 +359,29 @@ footer p{margin-top:12px; line-height:1.95}
       <div class="need"><span class="n">06</span><b><span class="nb">自我實現</span></b></div>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 9 中段 CTA ═══ -->
-<section style="text-align:center; padding-top:10px">
+<section style="text-align:center; padding-top:10px" class="band-w"><div class="wrap">
   <a class="btn lg" href="#join">我想<span class="nb">看懂</span>身邊的人</a>
-</section>
+</div></section>
 
 <!-- ═══ 10 權威借力：待補 ═══ -->
-<section>
+<section class="band-w"><div class="wrap">
   <div class="kick">合作過的單位</div>
   <h2>他把這套帶進過<span class="nb">這些</span><span class="nb">地方</span></h2>
   <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>合作過的<span class="nb">企業</span>／單位 4–8 個（名稱＋ logo 更好）</p><p class="tip"><span class="nb">這一塊</span>在回答「<span class="nb">別人</span>也認可他嗎」。<span class="nb">沒有</span><span class="nb">企業</span>名單<span class="nb">的話</span>，<span class="nb">可以</span>先放騰飛成長學苑<span class="nb">自己</span>的平台數字頂替。</p></div>
-</section>
+</div></section>
 
 <!-- ═══ 11 學員見證：承重牆，待補 ═══ -->
-<section>
+<section class="band-d"><div class="wrap">
   <div class="kick"><span class="nb">別人</span>聽完<span class="nb">之後</span></div>
   <h2>他們後來<span class="nb">怎麼</span>樣了</h2>
   <div class="todo"><span class="tag">素材待補</span><p class="what"><span class="nb">學員</span>回饋 3–5 則：對話截圖、文字回饋或短影片都<span class="nb">可以</span></p><p class="tip">🔴 <span class="nb">這一塊</span>是整頁的承重牆，<span class="nb">不要</span>省。前面<span class="nb">三個</span>重點<span class="nb">都是</span>「我們說」，<span class="nb">這一塊</span>是「<span class="nb">別人</span>說」——少了它，上面講得再好都只是<span class="nb">自己</span>說<span class="nb">自己</span>好。每一則請附：姓名或暱稱、身分、他改變了<span class="nb">什麼</span>。</p></div>
-</section>
+</div></section>
 
 <!-- ═══ 12 適合誰：讓他確認自己是對的人 ═══ -->
-<section>
+<section class="band-l"><div class="wrap">
   <div class="kick">這場是為誰開的</div>
   <h2><span class="nb">如果</span>你是<span class="nb">這幾種人</span>，這場會很有感</h2>
   <div class="fits">
@@ -365,10 +394,10 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="fit"><b><span class="nb">企業</span>內訓負責人</b>
       <p><span class="nb">團隊</span>的<span class="nb">溝通</span>內耗很明顯，課也上了，回去<span class="nb">還是</span>老<span class="nb">樣子</span>。</p></div>
   </div>
-</section>
+</div></section>
 
 <!-- ═══ 13 講師簡介 ═══ -->
-<section id="who">
+<section id="who" class="band-w"><div class="wrap">
   <div class="kick">講師</div>
   <h2>朱易明．<span class="i">25</span> 年占星實戰觀察家</h2>
   <div class="who-card">
@@ -382,10 +411,10 @@ footer p{margin-top:12px; line-height:1.95}
     </div>
   </div>
   <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>的<span class="nb">三個</span>數字成果</p><p class="tip">例如授課 OO 場／<span class="nb">企業</span>內訓 OO 家／累計<span class="nb">學員</span> OO 人——數字比形容詞有用，<span class="nb">這一塊</span>在回答「憑<span class="nb">什麼</span>聽他的」。</p></div>
-</section>
+</div></section>
 
 <!-- ═══ 13.5 方案與價格：看完就能下單，不用再跑一輪 ═══ -->
-<section id="join">
+<section id="join" class="band-l"><div class="wrap">
   <div class="kick">方案</div>
   <h2>你會拿到<span class="nb">什麼</span></h2>
 
@@ -415,10 +444,10 @@ footer p{margin-top:12px; line-height:1.95}
 
   <p class="soft">還不確定適不適合你？
     <a href="#">先來聽 <span class="i">1</span>/<span class="i">10</span>（日）那場免費<span class="nb">講座</span></a>，聽完再決定。</p>
-</section>
+</div></section>
 
 <!-- ═══ 14 FAQ：拆掉最後的疑慮 ═══ -->
-<section id="faq">
+<section id="faq" class="band-w"><div class="wrap">
   <div class="kick"><span class="nb">報名</span>前，你<span class="nb">可能</span>想<span class="nb">知道</span></div>
   <h2>常見<span class="nb">問題</span></h2>
   <details open><summary>這是算命嗎？</summary>
@@ -435,10 +464,10 @@ footer p{margin-top:12px; line-height:1.95}
     <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：<span class="nb">有沒有</span>回看、能看多久</p><p class="tip">影響很多人買不買，最好寫清楚。</p></div></p></details>
   <details><summary><span class="nb">報名</span>付款後<span class="nb">怎麼</span>拿到上課連結？</summary>
     <p><div class="todo"><span class="tag">素材待補</span><p class="what">官方回答：付款後的通知<span class="nb">方式</span>與時間</p><p class="tip">信箱？LINE？<span class="nb">什麼</span><span class="nb">時候</span>寄？</p></div></p></details>
-</section>
+</div></section>
 
 <!-- ═══ 15 收口 ═══ -->
-<section style="padding-top:12px">
+<section style="padding-top:12px" class="band-fin"><div class="wrap">
   <div class="final">
     <h2><span class="nb">看懂</span><span class="nb">一個人</span>，比說服他容易</h2>
     <p><span class="i">5</span> 堂課，<span class="i">100</span> 個<span class="nb">名額</span>。
@@ -447,9 +476,7 @@ footer p{margin-top:12px; line-height:1.95}
     <div class="slogan">騰飛成長，成就無限<span class="nb">可能</span>的<span class="nb">自己</span>。</div>
   </div>
 
-</section>
-
-</div>
+</div></section>
 
 <footer><div class="wrap">
   <b>騰飛成長學苑</b><s>SOARING GROWTH</s>
