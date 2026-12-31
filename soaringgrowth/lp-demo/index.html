@@ -131,15 +131,8 @@ p + p{margin-top:13px}
    符號一律要跟著 &#xFE0E;（文字變體選擇器）出檔，否則 Chrome／Safari
    會改用彩色 emoji 字體，整排變成糖果貼紙，顏色也吃不進 CSS。 */
 .hgrid{display:grid; grid-template-columns:1fr 372px; gap:32px; align-items:center}
-.zring{width:276px; height:276px; font-family:"Noto Sans Symbols 2",sans-serif}
-.zrow{display:none}
 @media(max-width:900px){
   .hgrid{grid-template-columns:1fr; gap:0}
-  .zring{display:none}
-  .zrow{display:flex; justify-content:space-between; margin:24px 0 0;
-    padding:14px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px}
-  .zrow > i{font-style:normal; font-size:21px; line-height:1;
-    font-family:"Noto Sans Symbols 2","Noto Sans TC",sans-serif}
 }
 .zs{display:flex; justify-content:center; gap:10px; margin-top:13px;
   padding-top:12px; border-top:1px solid rgba(255,255,255,.28)}
