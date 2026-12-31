@@ -82,6 +82,9 @@ p + p{margin-top:13px}
 .facts > span{background:#fff; border:1px solid #e2e8f0; border-radius:999px;
   padding:7px 15px; font-size:13px; font-weight:700; color:#0f286e}
 .cta-row{margin-top:26px}
+.four-pt{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px}
+.four-pt > span{background:#003d90; color:#fff; border-radius:8px;
+  padding:8px 14px; font-size:13px; font-weight:700}
 
 /* ── 4 共鳴三條 ── */
 .pains{margin-top:20px; display:grid; gap:12px}
@@ -129,6 +132,8 @@ p + p{margin-top:13px}
 /* ── 13 講師 ── */
 .who-card{margin-top:20px; display:flex; gap:20px; align-items:flex-start}
 .who-card .ph{flex:none; width:148px}
+.who-card .ph img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover;
+  border-radius:14px}
 .phbox{aspect-ratio:3/4; border-radius:14px; background:#fff7ed;
   border:2px dashed rgba(249,116,21,.55); display:grid; place-items:center}
 .who-card .bio b{font-size:19px; color:#003d90; display:block}
@@ -216,7 +221,7 @@ footer p{margin-top:12px; line-height:1.95}
 
 <!-- ═══ 3 HERO：痛點問句當 H1，不是課名當 H1 ═══ -->
 <header class="hero" id="top"><div class="wrap">
-  <span class="badge">免費・線上直播</span>
+  <span class="badge">免費・ZOOM 線上<span class="nb">講座</span></span>
   <h1><span class="nb">為什麼</span>跟某些人共事，特別累？</h1>
   <p class="lead"><span class="nb">不是</span>你不夠努力，也<span class="nb">不是</span>他故意刁難。<br>
     是你們要的<span class="nb">東西</span>不<span class="nb">一樣</span>，而<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
@@ -228,8 +233,13 @@ footer p{margin-top:12px; line-height:1.95}
   </div>
 
   <div class="facts">
-    <span><span class="i">2027</span> 年 <span class="i">1</span> 月 <span class="i">10</span> 日（日）</span>
-    <span><span class="i">11:00</span> 線上直播</span><span>免費參加</span>
+    <span><span class="i">2027</span> 年 <span class="i">1</span> 月 <span class="i">10</span> 日（日）</span><span>台灣時間 <span class="i">11:00</span></span>
+    <span>美西 <span class="i">1</span> 月 <span class="i">9</span> 日（六）晚上 <span class="i">7:00</span></span>
+    <span>ZOOM 線上<span class="nb">講座</span></span><span>免費參加</span>
+  </div>
+
+  <div class="four-pt">
+    <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任開關</span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
   </div>
 
   <div class="cta-row"><a class="btn lg" href="#join">立即免費<span class="nb">報名</span></a></div>
@@ -336,17 +346,18 @@ footer p{margin-top:12px; line-height:1.95}
 <!-- ═══ 13 講師簡介 ═══ -->
 <section id="who">
   <div class="kick">講師</div>
-  <h2>朱易明．深耕占星逾 <span class="i">25</span> 年</h2>
+  <h2>朱易明．<span class="i">25</span> 年占星實戰觀察家</h2>
   <div class="who-card">
-    <div class="ph"><div class="phbox"><span class="tag">照片待補</span></div></div>
+    <div class="ph"><img src="img/zhu.jpg" alt="朱易明" loading="lazy"></div>
     <div class="bio">
       <b>朱易明</b>
-      <div class="role">占星<span class="nb">老師</span>・《<span class="i">12</span><span class="nb">星座</span>職人識人與<span class="nb">溝通</span>系統》獨創者</div>
+      <div class="role"><span class="i">25</span> 年占星實戰觀察家・
+        《<span class="i">12</span><span class="nb">星座</span>職場識人系統》創辦人</div>
       <p>他做的<span class="nb">不是</span>算命。二十<span class="nb">五年</span>的占星研究跟實戰觀察，被他整理成一套<strong>職場<span class="nb">行為</span><span class="nb">資料庫</span></strong>——看的<span class="nb">不是</span>「你是<span class="nb">什麼</span><span class="nb">星座</span>」，是「這個<span class="nb">行為</span>背後，他在要<span class="nb">什麼</span>」。</p>
       <p>在<span class="nb">企業</span>內訓裡，他用<span class="nb">大家</span>最熟、最<span class="nb">沒有</span>抗拒的<span class="nb">星座</span>當<span class="nb">入口</span>，拆開火、土、風、水<span class="nb">四種人</span>的<span class="nb">溝通</span>頻率、信任開關跟核心<span class="nb">需求</span>，讓<span class="nb">學員</span>隔天進<span class="nb">辦公室</span>就<span class="nb">用得上</span>。</p>
     </div>
   </div>
-  <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>的照片一張，＋<span class="nb">三個</span>數字成果</p><p class="tip">照片：直式人像最好，看鏡頭或授課現場都<span class="nb">可以</span>。數字：例如授課 OO 場／<span class="nb">企業</span>內訓 OO 家／累計<span class="nb">學員</span> OO 人——數字比形容詞有用，<span class="nb">這一塊</span>在回答「憑<span class="nb">什麼</span>聽他的」。</p></div>
+  <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>的<span class="nb">三個</span>數字成果</p><p class="tip">例如授課 OO 場／<span class="nb">企業</span>內訓 OO 家／累計<span class="nb">學員</span> OO 人——數字比形容詞有用，<span class="nb">這一塊</span>在回答「憑<span class="nb">什麼</span>聽他的」。</p></div>
 </section>
 
 <!-- ═══ 14 FAQ：拆掉最後的疑慮 ═══ -->
