@@ -270,17 +270,6 @@ p + p{margin-top:13px}
 }
 /* 朱易明老師自己的課件圖（取自騰飛官網該堂課頁，原檔 1280×1920） */
 
-/* 一句話改寫：上下對照 */
-.rw{margin-top:20px}
-.rwa, .rwb{border-radius:13px; padding:18px 20px}
-.rwa{background:#eef2fa; border:1px solid #dbe4f3}
-.rwb{background:#fff7ed; border:1px solid #f2dfc4}
-.rwar{text-align:center; color:#003d90; font-size:22px; font-weight:800; margin:7px 0}
-.tag2{display:inline-block; background:#0f286e; color:#fff; font-size:13px;
-  font-weight:700; padding:4px 12px; border-radius:20px; margin-bottom:11px}
-.rwb .tag2{background:#f97415}
-.rw .l{margin:0; font-size:19px; font-weight:700; color:#0f286e; line-height:1.7}
-.rw .n{margin:7px 0 0; font-size:15px; color:#475569; line-height:1.75}
 /* 朱易明老師自己的插畫與圖表（取自騰飛官網該堂課頁） */
 
 .moms{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
@@ -307,20 +296,6 @@ p + p{margin-top:13px}
   display:flex; align-items:center; min-height:150px}
 .band-d .pain p{color:#0f1729; font-size:18px; font-weight:500; margin:0}
 
-/* ── 5 情境劇場 ── */
-.chat{margin-top:30px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
-  border-radius:16px; padding:26px 22px; backdrop-filter:blur(2px)}
-.chat .who{font-size:14px; color:#475569; font-weight:700; margin-bottom:5px}
-.bub{max-width:78%; padding:12px 16px; border-radius:14px; font-size:17px;
-  line-height:1.8; margin-bottom:16px}
-.bub.me{background:#193fa9; color:#fff; border-bottom-right-radius:4px; margin-left:auto}
-.bub.me .who{color:#c7d7f2; text-align:right}
-.band-dd .chat .who{color:#8fb0e4}
-.bub.you{background:#fff; border:1px solid #e2e8f0; border-bottom-left-radius:4px; color:#0f1729}
-.read{text-align:right; font-size:14px; color:#aac6ec; margin-top:-8px}
-.turnq{margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,.16);
-  font-size:21px; font-weight:900; line-height:1.7}
-.band-dd .turnq, .band-dd .turnq p{color:#fff}
 
 /* ── 6–8 三個重點 ── */
 .key{background:#fff; border-radius:18px; padding:30px 26px; margin-top:20px;
@@ -413,30 +388,6 @@ footer p{margin-top:12px; line-height:1.95}
 .ls summary > b{flex:none; width:34px; height:34px; border-radius:9px; background:#003d90;
   color:#fff; display:grid; place-items:center; font-size:14px; font-weight:700}
 .ls i{display:block; font-style:normal; font-size:14px; color:#475569; font-weight:700}
-/* ── 元素標籤：場景 → 星座 ──────────────────────────────────
-   老師 2026-12-31：「12 星座的應用場景太少，狀況寫了但解法沒用星座解。」色票沿用〈重點一〉那四張元素卡，整頁同一把鑰匙。
-   ⚠️ .ets 是 flex，裡面只能放會被當成項目的元素，別直接塞文字。 */
-.ets{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
-.ets > s{text-decoration:none; color:#475569; font-size:14px; opacity:.6}
-.et{display:inline-flex; align-items:center; gap:6px; font-style:normal}
-.et > b{flex:none; width:23px; height:23px; border-radius:7px;
-  background:var(--ec); color:#fff; font-size:13px; font-weight:700;
-  display:flex; align-items:center; justify-content:center}
-.et > i{font-style:normal; font-size:14px; font-weight:700;
-  color:var(--ec); line-height:1.4; letter-spacing:.02em}
-/* 共鳴四卡：卡底一行，標出是哪兩個元素在拉扯 */
-.mom > .ets{margin-top:14px; padding-top:13px; border-top:1px solid #e2e8f0;
-  justify-content:center}
-/* chip：文字在上、元素在下 */
-.mi{flex-direction:column; gap:9px}
-.mi > .ets{justify-content:center; align-items:flex-start}
-.mi .et > b{margin-top:1px}
-/* ⚠️ 窄螢幕上 .ets 一換行，中間那個 ⇄ 會被擠到第一行尾巴。改成直式，⇄ 就自然落在兩組中間。 */
-@media(max-width:620px){
-  .mom > .ets{flex-direction:column; gap:7px}
-  .mom > .ets > s{font-size:16px; opacity:.45}
-}
-
 /* ── 早鳥倒數 ── */
 .cd{background:#fff7ed; border:1px solid #f2dfc4; border-radius:12px;
   padding:12px 14px; margin-bottom:15px; text-align:center}
@@ -533,13 +484,13 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="hgrid"><div class="htxt">
   <span class="badge"><span class="i">5</span> 堂線上直播課・<span class="i">2027</span> 年 <span class="i">2</span> 月開課</span>
   <h1>用 <span class="i">12</span> <span class="nb">星座</span><br>學會<span class="nb">看懂</span><span class="nb">一個人</span><br><span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></h1>
-  <p class="lead"><span class="i">5</span> 堂課，從<span class="nb">工作</span><span class="nb">節奏</span>、<span class="nb">信任方式</span>到<span class="nb">情緒地雷</span>，<span class="nb">一次</span><span class="nb">看懂</span>。<br>
-    <span class="nb">不是</span>你不夠努力，是<span class="nb">沒有</span>人教過你<span class="nb">怎麼</span>看出來。</p>
+  <p class="lead">讓<span class="nb">星座</span>不再只是娛樂話題，<br>
+    而是<span class="nb">真正</span><span class="nb">可以</span>運用在職場、人際與生活中的識人<span class="nb">工具</span>。</p>
 
   <div class="wins">
     <div class="win"><span class="ck">✓</span><div><span class="nb">看得出</span>誰需要目標、誰需要空間、誰需要<span class="nb">安全感</span></div></div>
-    <div class="win"><span class="ck">✓</span><div>把<span class="nb">同一句</span>話，說成對方<span class="nb">聽得進去</span>的<span class="nb">樣子</span></div></div>
-    <div class="win"><span class="ck">✓</span><div>從<span class="nb">抱怨</span>、生氣跟選擇，看出他<span class="nb">真正</span>在意<span class="nb">的是</span><span class="nb">什麼</span></div></div>
+    <div class="win"><span class="ck">✓</span><div>如何把<span class="nb">同一句</span>話說成對方<span class="nb">聽得進去</span>的<span class="nb">方式</span></div></div>
+    <div class="win"><span class="ck">✓</span><div>如何從<span class="nb">抱怨</span>、生氣與選擇<span class="nb">看懂</span><span class="nb">一個人</span></div></div>
   </div>
 
   <div class="facts">
@@ -559,32 +510,26 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">你是<span class="nb">不是</span>也遇過</div>
   <h2><span class="nb">這些</span>事，每天<span class="nb">都在</span><span class="nb">辦公室</span>裡發生</h2>
   <div class="moms">
-    <div class="mom"><img src="img/m1.jpg" alt="一起工作，卻總是節奏不合？" loading="lazy"><p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em><s>⇄</s><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
-    <div class="mom"><img src="img/m2.jpg" alt="明明說清楚了，他卻聽不進去？" loading="lazy"><p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em><s>⇄</s><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
-    <div class="mom"><img src="img/m3.jpg" alt="有人熱情靠近，有人需要空間？" loading="lazy"><p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em><s>⇄</s><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
-    <div class="mom"><img src="img/m4.jpg" alt="同一件事，重視的點卻不同？" loading="lazy"><p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em><s>⇄</s><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
+    <div class="mom"><img src="img/m1.jpg" alt="一起工作，卻總是節奏不合？" loading="lazy"><p class="q2"><span class="nb">一起</span><span class="nb">工作</span>，卻總是<span class="nb">節奏</span>不合？</p><p class="n2"><span class="nb">有人</span>想立刻行動，<span class="nb">有人</span>想先確認。</p></div>
+    <div class="mom"><img src="img/m2.jpg" alt="明明說清楚了，他卻聽不進去？" loading="lazy"><p class="q2">明明說清楚了，他卻聽不進去？</p><p class="n2"><span class="nb">同一句</span>話，<span class="nb">可能</span>有<span class="nb">不同</span><span class="nb">接收</span><span class="nb">方式</span>。</p></div>
+    <div class="mom"><img src="img/m3.jpg" alt="有人熱情靠近，有人需要空間？" loading="lazy"><p class="q2"><span class="nb">有人</span>熱情靠近，<span class="nb">有人</span>需要空間？</p><p class="n2">親近的速度，未必相同。</p></div>
+    <div class="mom"><img src="img/m4.jpg" alt="同一件事，重視的點卻不同？" loading="lazy"><p class="q2">同<span class="nb">一件事</span>，重視的點卻<span class="nb">不同</span>？</p><p class="n2">目標相同，關注的<span class="nb">需求</span><span class="nb">可能</span><span class="nb">不同</span>。</p></div>
   </div>
   <p class="aft">差異，值得被看見。</p>
 </div></section>
 
 <!-- ═══ 5 情境劇場：把痛點演出來，不要只用形容的 ═══ -->
 <section id="why" class="band-dd"><div class="wrap">
-  <div class="kick">最常見的那一幕</div>
-  <h2>「我再想想」<span class="nb">之後</span>，就<span class="nb">沒有</span>下文了</h2>
-  <div class="chat">
-    <div class="bub me"><div class="who">你</div>這個方向我評估過，<span class="nb">這樣</span>做會<span class="nb">比較</span>順，我們就先<span class="nb">這樣</span>。</div>
-    <div class="bub you"><div class="who">他</div>嗯，我再想想。</div>
-    <div class="read">已讀</div>
-    <p class="turnq">你<span class="nb">以為</span>是他不<span class="nb">配合</span>——<br>
-      <span class="nb">還是</span>你們根本<span class="nb">不是</span><span class="nb">同一種</span><span class="nb">接收</span><span class="nb">方式</span>？</p>
-  </div>
+  <div class="kick">課堂上會做的事</div>
+  <h2><span class="nb">每一堂</span>都用實際職場案例練習</h2>
+  <div class="todo"><span class="tag">素材待補</span><p class="what">朱易明<span class="nb">老師</span>的<span class="nb">一個</span>真實職場案例（對話或情境皆可）</p><p class="tip">他的教學<span class="nb">內容</span>寫著「透過實際職場案例，練習如何面對<span class="nb">不同</span>個性的人調整<span class="nb">溝通</span>與合作<span class="nb">方式</span>」——案例他有，只是還沒給。這一格原本是我編的對話，已撤掉。🔴 真實案例是<span class="nb">這一頁</span>最能讓人對號入座的<span class="nb">東西</span>，拿到就能換上。</p></div>
 </div></section>
 
 <!-- ═══ 6 重點一・識人：問句開頭，給結構不給結論 ═══ -->
 <section id="how" class="band-l"><div class="wrap">
-  <div class="kick">這堂課會拆的四件事</div>
+  <div class="kick"><span class="nb">第一堂</span>會帶你<span class="nb">看懂</span>的六件事</div>
   <div class="four-pt">
-    <span>破除<span class="nb">溝通</span>盲區</span><span>啟動信任<span class="nb">開關</span></span><span><span class="nb">看懂</span> <span class="i">12</span> 種<span class="nb">行為</span>原型</span><span>精準對頻協作</span>
+    <span>執行速度</span><span>決策<span class="nb">方式</span></span><span>責任感表現</span><span>對規則的態度</span><span>面對變化的反應</span><span><span class="nb">團隊</span>合作<span class="nb">需求</span></span>
   </div>
 
   <img class="framimg" src="img/diff.jpg"
@@ -593,12 +538,12 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="key">
     <div class="no">重點一・識人</div>
     <div class="q"><span class="nb">為什麼</span><span class="nb">一起</span><span class="nb">工作</span><span class="nb">這麼</span>難？</div>
-    <p><span class="nb">不是</span>誰<span class="nb">比較</span>難搞，是<span class="nb">四種</span><span class="nb">不同</span>的<span class="nb">做事</span><span class="nb">節奏</span>。<span class="nb">有人</span>要有明確期限才有動力，<span class="nb">有人</span>一被催就產生<span class="nb">壓力</span>；<span class="nb">有人</span>喜歡先衝，<span class="nb">有人</span>要先確認細節跟風險。<span class="nb">看懂</span>對方<span class="nb">屬於</span><span class="nb">哪一種</span>，很多「他故意的」就會<span class="nb">變成</span>「他本來<span class="nb">就是</span><span class="nb">這樣</span>」。</p>
+    <p>職場中的很多摩擦，不<span class="nb">一定</span>是能力<span class="nb">問題</span>，而是每個人的<span class="nb">工作</span><span class="nb">方式</span><span class="nb">不同</span>。有些人需要明確期限才會有動力；有些人一被催就會產生<span class="nb">壓力</span>；<span class="nb">有人</span>喜歡快速行動；也<span class="nb">有人</span>需要先確認細節與風險。</p>
     <div class="four">
-      <div class="el" style="background:#f97415"><b>火</b><span>先衝再說<br>要<span class="nb">的是</span><span class="nb">進度</span></span><div class="zs"><i>♈︎<em>牡羊</em></i><i>♌︎<em>獅子</em></i><i>♐︎<em>射手</em></i></div></div>
-      <div class="el" style="background:#003d90"><b>土</b><span>先確認<br>要<span class="nb">的是</span><span class="nb">安全感</span></span><div class="zs"><i>♉︎<em>金牛</em></i><i>♍︎<em>處女</em></i><i>♑︎<em>摩羯</em></i></div></div>
-      <div class="el" style="background:#193fa9"><b>風</b><span>先討論<br>要<span class="nb">的是</span>空間</span><div class="zs"><i>♊︎<em>雙子</em></i><i>♎︎<em>天秤</em></i><i>♒︎<em>水瓶</em></i></div></div>
-      <div class="el" style="background:#0f286e"><b>水</b><span>先<span class="nb">感受</span><br>要<span class="nb">的是</span>被<span class="nb">理解</span></span><div class="zs"><i>♋︎<em>巨蟹</em></i><i>♏︎<em>天蠍</em></i><i>♓︎<em>雙魚</em></i></div></div>
+      <div class="el" style="background:#f97415"><b>火</b><span>重視行動<br>與熱情</span><div class="zs"><i>♈︎<em>牡羊</em></i><i>♌︎<em>獅子</em></i><i>♐︎<em>射手</em></i></div></div>
+      <div class="el" style="background:#003d90"><b>土</b><span>重視穩定<br>與成果</span><div class="zs"><i>♉︎<em>金牛</em></i><i>♍︎<em>處女</em></i><i>♑︎<em>摩羯</em></i></div></div>
+      <div class="el" style="background:#193fa9"><b>風</b><span>重視思考<br>與交流</span><div class="zs"><i>♊︎<em>雙子</em></i><i>♎︎<em>天秤</em></i><i>♒︎<em>水瓶</em></i></div></div>
+      <div class="el" style="background:#0f286e"><b>水</b><span>重視<span class="nb">感受</span><br>與關係</span><div class="zs"><i>♋︎<em>巨蟹</em></i><i>♏︎<em>天蠍</em></i><i>♓︎<em>雙魚</em></i></div></div>
     </div>
   </div>
 
@@ -606,35 +551,27 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="key">
     <div class="no">重點二・信任</div>
     <div class="q">「我喜歡<span class="nb">這樣</span>被對待，<span class="nb">所以</span>我也<span class="nb">這樣</span>對<span class="nb">別人</span>」</div>
-    <p>很多人際<span class="nb">問題</span><span class="nb">都是</span>從這句話開始的。<span class="nb">有人</span>需要陪伴，<span class="nb">有人</span>需要空間；<span class="nb">有人</span>一見如故，<span class="nb">有人</span>要觀察很久才會信任。你<span class="nb">覺得</span>他冷淡，<span class="nb">可能</span>只是他的親近<span class="nb">方式</span>跟你不<span class="nb">一樣</span>。</p>
+    <p>很多人際<span class="nb">問題</span>來自<span class="nb">一個</span>常見誤區：「我喜歡<span class="nb">這樣</span>被對待，<span class="nb">所以</span>我也<span class="nb">這樣</span>對<span class="nb">別人</span>。」但每個人的關係<span class="nb">需求</span><span class="nb">其實</span><span class="nb">不同</span>。</p>
     <div class="mini">
-      <div class="mi"><span><span class="nb">有人</span>需要陪伴</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
-      <div class="mi"><span><span class="nb">有人</span>需要空間</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
-      <div class="mi"><span><span class="nb">有人</span>重視交流</span><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em></span></div>
-      <div class="mi"><span><span class="nb">有人</span>要觀察很久</span><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要陪伴</span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要空間</span></div>
+      <div class="mi"><span><span class="nb">有人</span>重視交流</span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要長時間觀察才會信任</span></div>
     </div>
   </div>
 
   <div class="key">
     <div class="no">重點三・<span class="nb">溝通</span></div>
-    <div class="q"><span class="nb">不是</span>「我<span class="nb">有沒有</span>說清楚」，是「他<span class="nb">有沒有</span>聽進去」</div>
-    <p><span class="nb">有人</span>喜歡直接，<span class="nb">有人</span>要先聽原因；<span class="nb">有人</span>在意語氣，<span class="nb">有人</span>不喜歡被命令；<span class="nb">有人</span>需要選擇權，<span class="nb">有人</span>希望<span class="nb">自己</span>的<span class="nb">感受</span>先被接住。課堂上會做「<span class="nb">一句</span>話改寫」——<span class="nb">同一句</span>話，換成對方<span class="nb">聽得進去</span>的版本。</p>
-    <div class="rw">
-      <div class="rwa"><span class="tag2">原本想說</span>
-        <p class="l"><span class="nb">這件事</span><span class="nb">怎麼</span>還沒完成？</p>
-        <p class="n">急於確認<span class="nb">進度</span>，<span class="nb">可能</span>被聽成催促或否定。</p></div>
-      <div class="rwar">↓</div>
-      <div class="rwb"><span class="tag2">換<span class="nb">一種</span><span class="nb">說法</span></span>
-        <p class="l">你目前進行到<span class="nb">哪裡</span>？<br>有需要我<span class="nb">一起</span>排除的<span class="nb">地方</span>嗎？</p>
-        <p class="n">先確認狀態，再提供支持與合作空間。</p></div>
-    </div>
+    <div class="q"><span class="nb">溝通</span>的重點，不只是「我<span class="nb">有沒有</span>說清楚」，<br>而是「對方<span class="nb">有沒有</span>聽進去」</div>
+    <p><span class="nb">不同</span><span class="nb">星座</span>對語氣、態度、邏輯、情緒與尊重的<span class="nb">需求</span><span class="nb">不同</span>。<span class="nb">課程</span>會帶<span class="nb">學員</span>認識 <span class="i">12</span> <span class="nb">星座</span>常見的<span class="nb">溝通</span>地雷與<span class="nb">壓力</span>反應，並透過「<span class="nb">一句</span>話改寫」練習，學會根據<span class="nb">不同</span>個性調整表達<span class="nb">方式</span>。</p>
+    <div class="todo"><span class="tag">素材待補</span><p class="what">「<span class="nb">一句</span>話改寫」的一組真實示範（原句＋改寫後）</p><p class="tip">課堂上<span class="nb">真的</span>有這個練習（他的教學<span class="nb">內容</span>寫了）。這一格原本是我<span class="nb">自己</span>編的一組對照，已撤掉。請朱易明<span class="nb">老師</span>給一組他上課<span class="nb">真的</span>用過的。</p></div>
     <div class="mini six">
-      <div class="mi"><span>喜歡直接</span><span class="ets"><em class="et" style="--ec:#f97415"><b>火</b><i>牡羊・獅子・射手</i></em></span></div>
-      <div class="mi"><span>要先聽原因</span><span class="ets"><em class="et" style="--ec:#003d90"><b>土</b><i>金牛・處女・摩羯</i></em></span></div>
-      <div class="mi"><span>在意語氣</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
-      <div class="mi"><span>不喜歡被命令</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
-      <div class="mi"><span>需要選擇權</span><span class="ets"><em class="et" style="--ec:#193fa9"><b>風</b><i>雙子・天秤・水瓶</i></em></span></div>
-      <div class="mi"><span><span class="nb">感受</span>先被接住</span><span class="ets"><em class="et" style="--ec:#0f286e"><b>水</b><i>巨蟹・天蠍・雙魚</i></em></span></div>
+      <div class="mi"><span><span class="nb">有人</span>喜歡直接</span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要先說原因</span></div>
+      <div class="mi"><span><span class="nb">有人</span>在意語氣</span></div>
+      <div class="mi"><span><span class="nb">有人</span>不喜歡被命令</span></div>
+      <div class="mi"><span><span class="nb">有人</span>需要選擇權</span></div>
+      <div class="mi"><span><span class="nb">有人</span>希望<span class="nb">自己</span>的<span class="nb">感受</span>先被<span class="nb">理解</span></span></div>
     </div>
   </div>
 
@@ -648,7 +585,7 @@ footer p{margin-top:12px; line-height:1.95}
       <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg><b>成就</b></div>
       <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plane"/></svg><b>自由</b></div>
       <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-link"/></svg><b>關係</b></div>
-      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><b>認同</b></div>
+      <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><b>肯定</b></div>
       <div class="need"><svg class="ic nic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-peak"/></svg><b><span class="nb">自我實現</span></b></div>
     </div>
   </div>
@@ -744,20 +681,20 @@ footer p{margin-top:12px; line-height:1.95}
   <div class="kick">方案</div>
   <h2>你會拿到<span class="nb">什麼</span></h2>
   <p class="flead"><span class="nb">五堂</span>上完，你帶走的<span class="nb">不是</span>一張 <span class="i">12</span> 組特質表，是一套<span class="nb">用得上</span>的流程：</p>
-  <svg class="jline" viewBox="-16 -38 1232 230" aria-hidden="true">
+  <svg class="jline" viewBox="-16 -28 1232 196" aria-hidden="true">
     <path class="jp" d="M 8 100 C 50 100, 70 100, 110 100 C 190 100, 275 52, 355 52 C 435 52, 520 100, 600 100 C 680 100, 765 52, 845 52 C 925 52, 1010 100, 1090 100 C 1130 100, 1165 100, 1192 100"/>
-    <circle class="jr" cx="110" cy="100" r="21"/><circle class="jn" cx="110" cy="100" r="15"/><text class="jnum" x="110" y="101">1</text><text class="jt" x="110" y="144">看性格</text><text class="jsub" x="110" y="166">他天生是哪一種人</text>
-    <circle class="jr" cx="355" cy="52" r="21"/><circle class="jn" cx="355" cy="52" r="15"/><text class="jnum" x="355" y="53">2</text><text class="jt" x="355" y="10">看行動</text><text class="jsub" x="355" y="-12">他遇到事情怎麼做</text>
-    <circle class="jr" cx="600" cy="100" r="21"/><circle class="jn" cx="600" cy="100" r="15"/><text class="jnum" x="600" y="101">3</text><text class="jt" x="600" y="144">看需求</text><text class="jsub" x="600" y="166">他真正要的是什麼</text>
-    <circle class="jr" cx="845" cy="52" r="21"/><circle class="jn" cx="845" cy="52" r="15"/><text class="jnum" x="845" y="53">4</text><text class="jt" x="845" y="10">看情境</text><text class="jsub" x="845" y="-12">換個場合，重點就不同</text>
-    <circle class="jr jr5" cx="1090" cy="100" r="23"/><circle class="jn jn5" cx="1090" cy="100" r="17"/><text class="jnum" x="1090" y="101">5</text><text class="jt" x="1090" y="144">選擇相處方式</text><text class="jsub" x="1090" y="166">你該怎麼開口</text>
+    <circle class="jr" cx="110" cy="100" r="21"/><circle class="jn" cx="110" cy="100" r="15"/><text class="jnum" x="110" y="101">1</text><text class="jt" x="110" y="144">看性格</text>
+    <circle class="jr" cx="355" cy="52" r="21"/><circle class="jn" cx="355" cy="52" r="15"/><text class="jnum" x="355" y="53">2</text><text class="jt" x="355" y="10">看行動</text>
+    <circle class="jr" cx="600" cy="100" r="21"/><circle class="jn" cx="600" cy="100" r="15"/><text class="jnum" x="600" y="101">3</text><text class="jt" x="600" y="144">看需求</text>
+    <circle class="jr" cx="845" cy="52" r="21"/><circle class="jn" cx="845" cy="52" r="15"/><text class="jnum" x="845" y="53">4</text><text class="jt" x="845" y="10">看情境</text>
+    <circle class="jr jr5" cx="1090" cy="100" r="23"/><circle class="jn jn5" cx="1090" cy="100" r="17"/><text class="jnum" x="1090" y="101">5</text><text class="jt" x="1090" y="144">選擇相處方式</text>
   </svg>
   <ol class="jsteps">
-    <li class="js"><b>1</b><div><h4>看性格</h4><p>他天生是<span class="nb">哪一種人</span></p></div></li>
-    <li class="js"><b>2</b><div><h4>看行動</h4><p>他遇到<span class="nb">事情</span><span class="nb">怎麼</span>做</p></div></li>
-    <li class="js"><b>3</b><div><h4>看<span class="nb">需求</span></h4><p>他<span class="nb">真正</span>要<span class="nb">的是</span><span class="nb">什麼</span></p></div></li>
-    <li class="js"><b>4</b><div><h4>看情境</h4><p>換個場合，重點就<span class="nb">不同</span></p></div></li>
-    <li class="js last"><b>5</b><div><h4>選擇相處<span class="nb">方式</span></h4><p>你該<span class="nb">怎麼</span>開口</p></div></li>
+    <li class="js"><b>1</b><div><h4>看性格</h4></div></li>
+    <li class="js"><b>2</b><div><h4>看行動</h4></div></li>
+    <li class="js"><b>3</b><div><h4>看<span class="nb">需求</span></h4></div></li>
+    <li class="js"><b>4</b><div><h4>看情境</h4></div></li>
+    <li class="js last"><b>5</b><div><h4>選擇相處<span class="nb">方式</span></h4></div></li>
   </ol>
 
   <div class="plan">
@@ -840,11 +777,11 @@ footer p{margin-top:12px; line-height:1.95}
         <li>每堂都有實際職場案例練習</li>
       </ul>
       <a class="btn lg buy" href="#">立即<span class="nb">報名</span>・線上付款</a>
-      <div class="trust">信用卡 ・ 轉帳 ・ 超商<br><span class="nb">名額</span> <span class="i">100</span> 人，額滿為止</div>
+      <div class="trust">信用卡 ・ 轉帳 ・ 超商　·　<span class="nb">名額</span> <span class="i">100</span> 人，額滿為止<br><b>實際開課前可申請退費</b>（實際退費辦法以騰飛成長學苑公告為準，此頁為範本示範）</div>
     </div>
   </div>
 
-  <div class="todo"><span class="tag">素材待補</span><p class="what">結帳連結、實收付款<span class="nb">方式</span>、退費條件</p><p class="tip">價格與早鳥截止日已填（5,200／4,680，1/10 截止）。還缺<span class="nb">三樣</span>：①「立即<span class="nb">報名</span>・線上付款」要接到哪個結帳頁 ②實際收<span class="nb">哪幾種</span>付款（頁上先寫信用卡・轉帳・超商，請確認） ③不滿意<span class="nb">怎麼</span>辦——<span class="nb">沒有</span>退費說明，按鈕按下去的人會少很多。</p></div>
+  <div class="todo"><span class="tag">素材待補</span><p class="what">結帳連結（範本不接）與實收付款<span class="nb">方式</span></p><p class="tip">價格、早鳥截止日、退費說明都已填。🔴 這頁是範本，結帳刻意<span class="nb">沒有</span>接——「立即<span class="nb">報名</span>・線上付款」按下去<span class="nb">不會</span>動，騰飛接<span class="nb">自己</span>的金流即可。還要確認<span class="nb">一件事</span>：實際收<span class="nb">哪幾種</span>付款？頁上先寫信用卡・轉帳・超商。</p></div>
 
   <p class="soft">還不確定適不適合你？
     <a href="#">先來聽 <span class="i">1</span>/<span class="i">10</span>（日）上午 <span class="i">11</span>:<span class="i">00</span> 那場免費<span class="nb">講座</span></a>，聽完再決定——當天 <span class="i">23</span>:<span class="i">59</span> 前<span class="nb">報名</span>，<span class="nb">一樣</span>是早鳥價。</p>
